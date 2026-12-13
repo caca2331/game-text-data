@@ -58,7 +58,7 @@ python dev_tools/publish.py check                # 代码发布（推公开的 m
 - 规模：复杂。一个包装三款游戏；约定只取合用的部分（owner 2026-10-02），下面几条是本仓库自己的规定。
 - 目录：`upstream/<游戏>/` 是上游快照（嵌套的 git 仓库，`snapshot` 会改写它），`build/<游戏>/` 是中间产物，可整目录删（例外：快照被 `--purge git` 清过之后，`build/<游戏>/snapshot.json` 是上游身份的唯一记录），`corpus/<游戏>/` 是语料（清单所在），`out/` 只放产物包 zip（FlowOCR 扫 `out/` 找包，语料放进去会被当成候选），都不入库。路径只从 `src/gametext/paths.py` 解析。追踪的发布记录在 `releases/<游戏>/`；维护工具在 `tools/<游戏>/`，有 `README.md` 清单。
 - Python：src 布局，依赖只写 `pyproject.toml`，uv 管本 checkout 根的 `.venv`。
-- 文档：根 `docs/` 管全仓库的事（[架构说明](docs/architecture.md)、[开发指南](docs/dev-guide.md)），`docs/<游戏>/` 是那款游戏的（`README.md` 现状与快速开始、`manual.md` 使用说明、`architecture.md`、`dev-guide.md`、`data-source.md` 实测附录）。计划都在 `docs/plans/`，文件名 `<主题>-plan.md`，只属于一款游戏的带游戏前缀，开头是状态块；`docs/plans/` 是私有的，发布时剥离。
+- 文档：根 `docs/` 管全仓库的事（[文档地图](docs/README.md)、[使用手册](docs/manual/README.md)、[架构说明](docs/architecture.md)、[开发指南](docs/dev-guide.md)、[历史记录与台账](docs/dev-records.md)），`docs/manual/` 是面向使用者的两级使用手册，`docs/<游戏>/` 是那款游戏的（`README.md` 现状与快速开始、`manual.md` 语料详解、`architecture.md`、`dev-guide.md`、`data-source.md` 实测附录）。计划都在 `docs/plans/`，文件名 `<主题>-plan.md`，只属于一款游戏的带游戏前缀，开头是状态块；`docs/plans/` 是私有的，发布时剥离。
 - 新加游戏：`src/gametext/<游戏>/`（解析层、`contract.py` 契约、`__init__.py` 里的上游配置与 `GAME = Game(...)`，接线照抄 genshin 的 `__init__.py`；`AGENTS.md` 写这款的不变量，`CLAUDE.md` 只有一行 `@AGENTS.md`）→ `core/cli.py` 的 `GAMES` 加上它（随新游戏同一提交；import 边界测试按 `GAMES` 自动覆盖）→ `docs/<游戏>/`（至少 `README.md` 的现状一节）、`tools/<游戏>/README.md`（有工具才建）→ 第一次 `release` 前先 `release --baseline-from corpus/<游戏>`，用第一次要发布的那份语料建分布基线 → 本文件、根 README 的游戏表与根架构说明的[形态差异表](docs/architecture.md#三款数据的形态差异)各加一行。字段名混淆的上游参照 genshin 的思路（结构推断、防"成功地解析出垃圾"的否决规则），明文的参照 starrail。
 - worktree 槽里所有目录都留在本槽，不解析回主 checkout：语料是产物、`upstream/` 会被改写。
 - 若仓库根有 `CLAUDE.local.md`（维护者的私有补充，公开仓库里没有），开工前先读。
@@ -88,4 +88,4 @@ python dev_tools/publish.py check                # 代码发布（推公开的 m
 > 会话在主 checkout、改的是槽时，注意环境的区别：相对路径、Bash 的 cwd、Grep / Glob 的默认搜索范围和自动加载的入口文件，都是主 checkout 的。
 > - 读改槽里的文件用槽内绝对路径；搜索给 `path=<槽>`。不给时，Grep 只搜主 checkout（`.worktrees/` 被 `.gitignore` 挡着，槽里的文件搜不到）；Glob 则把主 checkout 和槽里的同名文件一起列出来。两种情况下都别把主 checkout 的文件当成槽里的。
 > - git 用 `git -C <槽>`。
-> - 要在槽里跑的命令写成 `(cd <槽> && …)`。括号让 `cd` 只在这一条命令里生效；不带括号时，harness 会把会话的主工作目录切进槽，之后删槽可能报 Permission denied。
+> - 要在槽里跑的命令写成 `(cd <槽> && …)`。括号让 `cd` 只在这一条命令里生效，任何环境下都对。不带括号的 `cd` 看环境变量 `CLAUDE_BASH_MAINTAIN_PROJECT_WORKING_DIR`：设了（例如写在用户级配置文件的 `env` 里），下一次调用回到起始目录；没设，harness 会把会话的主工作目录切进槽，之后删槽可能报 Permission denied。

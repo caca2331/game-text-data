@@ -43,11 +43,46 @@ KNOWN_GAPS = {
                 "location（由路径里的 FloorID 查 MazePlane 得到，覆盖约三成）与"
                 "interact_title（由 DialogueNPC/DialogueProp 的 ActPath 查得）",
     },
+    "caption_files_missing_upstream": {
+        "note": "上游的 Config/CutSceneCaption 停在 4.0.0：VideoConfig 指向的字幕文件有 138 个（4.7.0）不在仓库里"
+                "（主要是第三章后段、第四章后半与第五章的预渲染过场），这些过场的字幕没有出处，"
+                "cutscene_captions_* 里没有它们。路径与引用者见 build/starrail/index/caption_missing.json；"
+                "实时过场里念的台词大多在全量台词表 sentences_* 里（sources 为空的那批）",
+    },
     "message_text_override_not_applied": {
         "note": "MessageItemTextOverride 有 26 条按任务进度替换短信正文的规则，"
                 "条件表达式未解析，短信输出取的是默认正文",
     },
 }
+
+
+READABLE_BASE_MISSING_MAX = 0.01
+"""候选（上游的书）里中文没有文本、因而不收的占比超过这个就告警。4.7.0 基线 0（1144 卷全有文本）。"""
+READABLE_MISSING_MAX = 0.01
+"""收进表的条目里某语种写 null（查不到或只有空白）的占比超过这个就告警。4.7.0 基线 0。"""
+
+
+def _check_readables(index_stats, emit_result, hard, warnings):
+    """readables 的护栏。行集合按中文筛过（`emit._readable_items`），进表的条目中文必有文本，
+    所以"各语种均无"那套阈值在这里恒不触发；要看的是筛掉了多少、表是不是空了、其余语种缺多少。
+    上游改了字段名（`BookContent`）时候选会全部因为"中文没有文本"被筛掉，表变成 0 行——这必须报出来。"""
+    sel = (emit_result.get("stats") or {}).get("readables_selection") or {}
+    books = index_stats.get("books", 0)
+    base_missing = sel.get("base_missing", 0)
+    spoken = sum((sel.get("spoken_dropped") or {}).values())
+    rows = sum((sel.get("rows") or {}).values())
+    if books and not rows and spoken < books:
+        hard.append("readables 0 行：上游 %d 卷书里中文没有文本的 %d 卷、与台词相同的 %d 卷"
+                    "（字段名变了？查 LocalbookConfig 的 BookContent）" % (books, base_missing, spoken))
+    elif books and base_missing / books > READABLE_BASE_MISSING_MAX:
+        warnings.append("readables 的候选里中文没有文本的占 %.2f%%（%d / %d 卷），超过阈值 %.0f%%"
+                        % (100 * base_missing / books, base_missing, books, 100 * READABLE_BASE_MISSING_MAX))
+    for lang in textmap.LANGS:
+        p = emit_result["per_lang"][lang]
+        n = p.get("readable_lookups", 0)
+        if n and p.get("readables_missing", 0) / n > READABLE_MISSING_MAX:
+            warnings.append("%s 的 readables 有 %.2f%% 写 null（查不到或只有空白），超过阈值 %.0f%%"
+                            % (lang, 100 * p["readables_missing"] / n, 100 * READABLE_MISSING_MAX))
 
 
 def build(snapshot, index_stats, assemble_stats, emit_result, out_path):
@@ -83,7 +118,9 @@ def build(snapshot, index_stats, assemble_stats, emit_result, out_path):
                             # 短信正文的基线是 1.35%（上游有 182 条 MainText
                             # 指向不存在的 hash）加上部分联系人没有签名
                             ("message", 0.04), ("option", 0.02),
-                            ("location", 0.15)):
+                            ("location", 0.15),
+                            # 4.7.0 基线：过场字幕 1.06%（946 条里 10 条各语种均无）
+                            ("caption", 0.03)):
             n = p.get(kind + "_lookups", 0)
             if not n:
                 continue
@@ -92,6 +129,8 @@ def build(snapshot, index_stats, assemble_stats, emit_result, out_path):
                 warnings.append(
                     "%s 的 %s 文本在上游各语种均无，占比 %.2f%%，超过阈值 %.0f%%"
                     % (lang, kind, 100 * rate, 100 * limit))
+
+    _check_readables(index_stats, emit_result, hard, warnings)
 
     contract = emit_result.get("contract") or {}
     contract_hard, contract_warnings = core_report.contract_findings(CONTRACTS, contract, textmap.LANGS[0])
@@ -181,6 +220,24 @@ def summarize(report) -> str:
                  % (p0.get("textjoins_rows", 0),
                     "、".join("%s %d" % (lang, report["per_lang"][lang].get("textjoin_item_unresolved", 0))
                              for lang in textmap.LANGS)))
+    def per_lang_counts(*keys):
+        return "、".join("%s %d" % (lang, sum(report["per_lang"][lang].get(k, 0) for k in keys))
+                        for lang in textmap.LANGS)
+
+    lines.append("  过场字幕（cutscene_captions）: %d 段 / %d 条；文本查不到 %s（其中各语种均无 %s）"
+                 % (p0.get("cutscene_captions_rows", 0), p0.get("caption_lines", 0),
+                    per_lang_counts("caption_unresolved", "caption_no_hash"),
+                    per_lang_counts("caption_absent_upstream")))
+    lines.append("       被视频 / 过场引用 %d 个文件，其中上游没有 %d 个（见 build/starrail/index/caption_missing.json）；"
+                 "没人引用的字幕文件 %d；首条省略 StartTime 的 %d 处（按 0）"
+                 % (idx.get("caption_refs", 0), idx.get("caption_refs_missing_file", 0),
+                    idx.get("caption_files_unreferenced", 0), idx.get("caption_start_omitted", 0)))
+    sel = (report.get("emit") or {}).get("readables_selection") or {}
+    lines.append("  阅读面板长文本（readables，现在只有书籍）: %d 条（上游 %d 卷）；中文没有文本不收 %d、与台词整段相同不收 %d；"
+                 "写 null（查不到或只有空白）%s"
+                 % (p0.get("readables_rows", 0), idx.get("books", 0), sel.get("base_missing", 0),
+                    sum((sel.get("spoken_dropped") or {}).values()),
+                    per_lang_counts("readables_missing")))
     lines.append("  短名词（terms，CHS ≤%d 字）: %d 条；各语种缺译 %s"
                  % (TERM_MAX_CHARS, report["per_lang"][textmap.LANGS[0]].get("terms_rows", 0),
                     "、".join("%s %d" % (lang, report["per_lang"][lang].get("terms_missing", 0))

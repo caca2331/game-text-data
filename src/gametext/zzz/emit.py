@@ -64,6 +64,9 @@ class Emitter:
 
     def _text(self, table, key, lang, kind):
         if not key:
+            # 没有 key：本来就没有文本，或上游删掉了查不到的那条（星铁 4.7.0 起这样做）。
+            # 计数才分得清"补齐了"与"删掉了"（emit 结束时与上次产出比，见 core.report.gap_changes）
+            self.per_lang[lang][kind + "_no_hash"] += 1
             return None
         self.per_lang[lang][kind + "_lookups"] += 1
         value = table.get(key)

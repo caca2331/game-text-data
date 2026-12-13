@@ -19,6 +19,7 @@ import time
 
 from .. import paths
 from . import bundle as bundle_mod
+from . import report as report_mod
 from . import snapshot as snapshot_mod
 
 GAMES = ("genshin", "starrail", "zzz")
@@ -83,8 +84,13 @@ def cmd_emit(game, args):
     bundle_mod.remove_manifest(args.out)
     stats = {name: _read_json(os.path.join(args.build, "%s_stats.json" % name))
              for name, _ in game.stages}
+    try:  # 上次产出的报告，emit 会覆盖它；读不了（上次写到一半被打断）就不比，别挡住这次
+        old = _read_json(os.path.join(args.out, bundle_mod.REPORT))
+    except (OSError, ValueError):
+        old = None
     rep = game.emit(args, snap, stats)
     print(game.summarize(rep))
+    print(report_mod.gap_lines(old, rep))
     if rep["hard_failures"]:
         return 1
     return cmd_manifest(game, args)

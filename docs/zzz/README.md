@@ -30,7 +30,7 @@ uv run gametext zzz all              # 全流程，首次克隆约 0.42 GB
 uv run gametext zzz all --no-fetch   # 用现有快照重跑，约 23 秒
 ```
 
-产出与字段说明见 [manual.md](manual.md)。
+产出与字段说明见 [manual.md](manual.md)；打成单文件包对接 FlowOCR 或复现历史版本见[产物包、指纹核对与复现历史版本](../manual/guide/bundle.md)。
 
 ## 文档
 
@@ -38,9 +38,9 @@ uv run gametext zzz all --no-fetch   # 用现有快照重跑，约 23 秒
 | --- | --- |
 | [manual.md](manual.md) | 产出的语料：场景与出场角色表、任务、短信分支、散条目、短名词、语种与压缩 |
 | [architecture.md](architecture.md) | 为什么这样解析：两个来源的分工、FileCfg 推断、上游边界、踩过的点、交叉校验、不做的事 |
-| [dev-guide.md](dev-guide.md) | 改代码后怎么验、跨版本回归、快照完整性、磁盘 |
+| [dev-guide.md](dev-guide.md) | 改代码后怎么验、版本更新、快照完整性（跨版本回归的做法在根开发指南，历次实测在历史记录） |
 | [data-source.md](data-source.md) | 上游实测结构、key 形态、Overwrite 语义、FileCfg 各表身份、待核实清单 |
 
-代码在 [`src/gametext/zzz/`](../../src/gametext/zzz/)，必须保持的不变量在它旁边的 [AGENTS.md](../../src/gametext/zzz/AGENTS.md)。
+代码在 [`src/gametext/zzz/`](https://github.com/caca2331/game-text-data/tree/main/src/gametext/zzz)，必须保持的不变量在它旁边的 [AGENTS.md](https://github.com/caca2331/game-text-data/blob/main/src/gametext/zzz/AGENTS.md)。
 
-许可与用途见根 [README](../../README.md#许可)。
+许可与用途见根 [README](https://github.com/caca2331/game-text-data/blob/main/README.md#许可)。

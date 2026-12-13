@@ -1,0 +1,52 @@
+name: 问题反馈（Bug Report）
+description: 报告提取报错、上游字段变动导致解析失败、报告告警或产物包问题
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交前建议先查一下 [常见问题与排错](https://github.com/caca2331/game-text-data/blob/main/docs/manual/guide/faq.md)。
+  - type: dropdown
+    id: game
+    attributes:
+      label: 目标游戏
+      options:
+        - 原神（genshin）
+        - 崩坏：星穹铁道（starrail）
+        - 绝区零（zzz）
+        - 通用 / 跨游戏（core）
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: 问题描述
+      description: 简述你遇到的问题以及预期结果。
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: 运行环境
+      description: 请填写系统、uv、git 与仓库版本信息。
+      value: |
+        - 操作系统：（如 Windows 11 / Ubuntu 24.04 / macOS）
+        - git 版本：（`git --version`）
+        - uv 版本：（`uv --version`）
+        - game-text-data 版本或 commit：
+        - 上游快照版本或 commit（如有）：
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: 复现命令与日志
+      description: 贴上实际运行的命令和终端完整报错（可折叠长日志）。
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: 报告摘要（可选）
+      description: 如有 `report.json` 中的 `hard_failures` / `warnings` 或清单摘要，请附在下面（请勿粘贴大量游戏原文）。

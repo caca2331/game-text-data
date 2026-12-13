@@ -1,6 +1,6 @@
 # 上游数据源：turnbasedgamedata（崩坏：星穹铁道）
 
-本文记录上游的**实测事实**。数据于 **2026-09-09** 实测，快照 `8dc7843723`（4.5.0）。
+本文记录上游的**实测事实**（按需查阅；解析设计与运行流程见 [architecture.md](architecture.md) 与 [dev-guide.md](dev-guide.md)）。数据于 **2026-09-09** 实测，快照 `8dc7843723`（4.5.0）。
 
 ## 仓库
 
@@ -266,7 +266,7 @@ hash 被包在 `{"Hash": ...}` 对象里，不是裸整数 —— 崩铁数据�
 | `PlayerAuto` | 32 | 98 |
 | `System` | 2 | 57 |
 
-非玩家行上的那 1157 条是残留 hash。照单全收会凭空造出 26% 的"未解析率"，还会给 NPC
+非玩家行上的那 1157 条是残留 hash（4.7.0 起上游把台词、任务、短信表里查不到文本的 hash 字段都删掉了，这批随之消失：非玩家行只剩 36 条带 `OptionText`，玩家行 3180 条）。照单全收会凭空造出 26% 的"未解析率"，还会给 NPC
 消息安上一个不存在的选项标签。
 
 `MessageItemTextOverride`（26 条）按任务进度替换正文，条件形如
@@ -313,6 +313,42 @@ TextJoinItem:   870 -> 晖长石号 / 871 -> 开拓之尾号 / 872 -> 塔塔洛�
 结论：不是被删的内容，是**上游脚本引用了从未发布过的台词**（上线前砍掉、脚本没跟着清）。
 它们出现在 `SubMission.json`、`Performance*.json` 等表里的那些命中是编号空间碰撞，
 不构成反证。明细在 `build/starrail/index/dangling.json`。
+
+## 过场字幕：`Config/CutSceneCaption/`（4.7.0 实测）
+
+一个文件一段过场，173 个文件、约 130 KB（不在默认的 `Config/Level` 里，sparse 单独列了这个目录）：
+
+```json
+{"CaptionList": [
+  {"CaptionTextID": {"Hash": 5287089135363940655}, "StartTime": 21.6, "EndTime": 22.366},
+  {"CaptionTextID": {"Hash": 9446378939817526186}, "Position": "Center", "StartTime": 0.2, "EndTime": 9.3, "EaseIn": 0.3, "EaseOut": 0.3}
+]}
+```
+
+| 项 | 实测 |
+| --- | --- |
+| 字幕条数 | 946（不同 hash 940）；10 条在三语 TextMap 里都查不到 |
+| 键 | 每条都有 `CaptionTextID`、`EndTime`；`StartTime` 缺 4 条（都是文件第一条，上游省略默认值 0）；`Position` / `EaseIn` / `EaseOut` 只有 8 条，`Position` 只见过 `Center` |
+| 与台词表 | hash 与 `TalkSentenceConfig` 的 `TalkSentenceText` **0 重合**：是另一批文本 |
+| 时间 | 文件内按 `StartTime` 单调、不重叠 |
+| 谁播它 | `ExcelOutput/VideoConfig.json`（363 行，297 行带 `CaptionPath`、指向 291 个不同文件；多个视频可以共用一份，如 `CS_Chap05_Act112..114.usm` 都指 `CS_Chap05_Act111_Caption.json`）与 `CutSceneConfig.json`（41 行，20 行带 `CaptionPath`）；合起来引用 309 个文件，**其中 138 个仓库里没有**，现有文件里 2 个没人引用 |
+| 目录的更新 | 浅克隆里这个目录最后一次变动在 4.0.0 的提交；缺的 138 个主要是第三章后段、第四章后半与第五章的预渲染过场，另有第三章几段编号个位不是 0 的补充过场（如 `Act131`、`Act151`）和一个皮肤展示视频 |
+
+多语言对齐：一条字幕只有一个 `CaptionTextID`，各语种按同一个 hash 查各自的 TextMap，时间来自同一个文件，天然同源同序。
+上游另有 `Config/BattleCollegeCaption/`（战斗教学的字幕，21 个文件），没收。
+
+## 书籍：`LocalbookConfig` 与 `BookSeriesConfig`（4.7.0 实测）
+
+| 表 | 行数 | 字段 |
+| --- | ---: | --- |
+| `LocalbookConfig` | 1144 | `BookID`（一卷）、`BookSeriesID`、`BookSeriesInsideID`（卷序）、`BookInsideName`（卷名 hash）、`BookContent`（整卷正文 hash）、`BookDisplayType`（全是 1）、`LocalBookImagePath`（25 卷带插图路径） |
+| `BookSeriesConfig` | 849 | `BookSeriesID`、`BookSeries`（系列名 hash）、`BookSeriesComments`（简介 hash，57 个系列没有）、`BookSeriesNum`（卷数，与实际卷数全部一致）、`BookSeriesWorld`、`IsShowInBookshelf`（161 个系列省略，即 false） |
+| `BookSeriesWorld` | 6 | 世界 id → 世界名 hash（空间站「黑塔」、雅利洛-Ⅵ、仙舟「罗浮」、匹诺康尼、翁法罗斯、二相乐园） |
+| `ItemConfigBook` | 785 | 书作为背包道具的名字与描述；`ID` 全是 `BookID` |
+
+- 卷名、正文、系列名三语都查得到（0 缺）；没有悬空的系列或世界引用。756 个系列只有一卷，最多的一个有 22 卷；21 个系列里卷序有重复（如「丹枢的日记」两卷都是 1），卷序不能当唯一键。
+- 正文是**整卷一段**，换行是字面量 `\n`（1130 卷带，没有一卷是真换行），富文本标记多：`<align=…>` 3538 处、`<unbreak>` 2354、`<b>` 1641、`<i>` 1543、`<size=…>` 690，另有 `{NICKNAME}`、`{RUBY_B#…}`、`{TEXTJOIN#…}`、`{M#…}{F#…}`。中文正文长度 P50 826 字、P90 1709、最长 3933。
+- 正文与全量台词表、过场字幕的中文整段相同的：0 卷。
 
 ## 尚未核实
 

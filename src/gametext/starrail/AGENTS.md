@@ -1,6 +1,6 @@
 # starrail：崩坏：星穹铁道的解析层
 
-从社区解包数据（Dimbreath/turnbasedgamedata）离线提取崩铁的任务、任务外对话、短信、全量台词表、短名词与玩家起名的占位候选，输出多语言逐行对齐的 JSONL。本目录只 import `gametext.core`（快照、CLI、产物包、契约检查机制），**不要 import genshin 的代码**（为什么见[与 genshin 的关系](../../../docs/starrail/architecture.md#与-genshin-的关系)）；仓库整体约定见根 [AGENTS.md](../../../AGENTS.md)。现状与数字见 [docs/starrail/README.md](../../../docs/starrail/README.md#现状)。
+从社区解包数据（Dimbreath/turnbasedgamedata）离线提取崩铁的任务、任务外对话、短信、全量台词表、过场字幕、阅读面板长文本（书籍）、短名词与玩家起名的占位候选，输出多语言逐行对齐的 JSONL。本目录只 import `gametext.core`（快照、CLI、产物包、契约检查机制），**不要 import genshin 的代码**（为什么见[与 genshin 的关系](../../../docs/starrail/architecture.md#与-genshin-的关系)）；仓库整体约定见根 [AGENTS.md](../../../AGENTS.md)。现状与数字见 [docs/starrail/README.md](../../../docs/starrail/README.md#现状)。
 
 ```text
 snapshot → upstream/starrail/ ─index→ build/starrail/index/ ─assemble→ build/starrail/assembled*.jsonl（文本仍是 hash） ─emit→ corpus/starrail/

@@ -133,4 +133,33 @@ CONTRACTS = Contracts("starrail", {
         "各语种行数相同、逐行 id 相同",
         "id 全表唯一，按 id 排序；各语种同一行的 items 一样长",
     ]),
+    "cutscene_captions": Table(1, [
+        F("id", "str", None, None, "过场名：字幕文件名去掉 `_Caption.json`（如 CS_Chap00_Act210，与视频文件名同名）"),
+        F("source", "str", None, None, "字幕文件在上游的路径（Config/CutSceneCaption/…）"),
+        F("video_ids", "list", None, None, "播放这份字幕的预渲染视频（VideoConfig.CaptionPath 反查）；空 = 没有视频引用它"),
+        F("video_ids[]", "int", None, None, "VideoID"),
+        F("cutscenes", "list", None, None, "播放这份字幕的实时过场（CutSceneConfig.CaptionPath 反查）；空 = 没有过场引用它"),
+        F("cutscenes[]", "str", None, None, "CutSceneName"),
+        F("lines", "list", None, None, "字幕，按上游顺序（即时间顺序）"),
+        F("lines[].start", "number", None, None, "出现时刻，相对过场开头的秒数；文件第一条省略时是 0（上游的 JSON 省略取默认值的字段），别处缺时间算解析失败"),
+        F("lines[].end", "number", None, None, "消失时刻，相对过场开头的秒数"),
+        F("lines[].text", "str", "本语种查不到", None, "字幕文本，原样保留占位与富文本标记"),
+        F("lines[].position", "str", "上游没给（默认的字幕位置）", Open({"Center"}),
+          "上游的 Position 原样：Center 是画面中央的字幕"),
+    ] + UPSTREAM, [
+        "各语种行数相同、逐行 id 相同；各语种同一行的 lines 一样长、时间相同",
+        "id 全表唯一，按 id 排序",
+    ]),
+    "readables": Table(1, [
+        F("id", "int", None, None, "出处条目的 id：source 为 LocalbookConfig 时是 BookID（书的一卷）"),
+        F("source", "str", None, Open({"LocalbookConfig"}), "出处：阅读界面引用它的配置表名（LocalbookConfig 是书籍）"),
+        F("text", "str", "本语种查不到，或只有空白", None,
+          "全文，不切段：段落之间是真换行（TextMap 里的字面量 \\n 换成了换行），首尾空白去掉，"
+          "占位与富文本标记原样保留"),
+    ], [
+        "各语种行数相同、逐行 id 相同",
+        "(source, id) 全表唯一；id 单独不保证唯一（以后加别的 source 时 id 空间会撞）",
+        "按 source、再按 id 排序",
+        "行集合只看基准语种（CHS）：CHS 没有文本的、CHS 文本与全量台词表或过场字幕里某一句整段相同的都不收",
+    ], unique_id=False),
 })

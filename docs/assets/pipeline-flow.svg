@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 210" width="950" height="210" role="img" aria-label="Game Text Data 四阶段工作流：拉取上游快照、结构推断与组装、产出多语言语料与契约自检、打包成自描述文本包">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1.5; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+      .card-hl { fill: #f0f9ff; stroke: #38bdf8; stroke-width: 1.8; }
+      .step { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif; font-size: 12px; font-weight: 700; fill: #0284c7; }
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif; font-size: 16px; font-weight: 700; fill: #0f172a; }
+      .desc { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif; font-size: 12.5px; fill: #475569; }
+      .cmd { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; fill: #334155; }
+      .pill { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1; }
+      .pill-text { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif; font-size: 11px; fill: #334155; }
+      .arrow { stroke: #94a3b8; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+    <marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M1,1 L7,4 L1,7" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="942" height="202" rx="14" class="bg"/>
+
+  <!-- Stage 1 -->
+  <rect x="24" y="24" width="200" height="122" rx="10" class="card"/>
+  <text x="40" y="48" class="step">第 1 步 · 取数</text>
+  <text x="40" y="72" class="title">拉取上游快照</text>
+  <text x="40" y="96" class="desc">稀疏浅克隆社区解包数据</text>
+  <text x="40" y="114" class="desc">只下载所选语种的 TextMap</text>
+  <text x="40" y="135" class="cmd">gametext &lt;游戏&gt; snapshot</text>
+  <rect x="44" y="158" width="160" height="28" rx="14" class="pill"/>
+  <text x="124" y="176" text-anchor="middle" class="pill-text">upstream/&lt;游戏&gt;/</text>
+
+  <line x1="224" y1="85" x2="252" y2="85" class="arrow" marker-end="url(#ah)"/>
+
+  <!-- Stage 2 -->
+  <rect x="258" y="24" width="200" height="122" rx="10" class="card"/>
+  <text x="274" y="48" class="step">第 2 步 · 解析</text>
+  <text x="274" y="72" class="title">结构推断与组装</text>
+  <text x="274" y="96" class="desc">认结构不认混淆字段名</text>
+  <text x="274" y="114" class="desc">组装对话、任务、短信与长文</text>
+  <text x="274" y="135" class="cmd">index / assemble</text>
+  <rect x="278" y="158" width="160" height="28" rx="14" class="pill"/>
+  <text x="358" y="176" text-anchor="middle" class="pill-text">build/&lt;游戏&gt;/</text>
+
+  <line x1="458" y1="85" x2="486" y2="85" class="arrow" marker-end="url(#ah)"/>
+
+  <!-- Stage 3 -->
+  <rect x="492" y="24" width="204" height="122" rx="10" class="card-hl"/>
+  <text x="508" y="48" class="step">第 3 步 · 产出与自检</text>
+  <text x="508" y="72" class="title">多语言语料与清单</text>
+  <text x="508" y="96" class="desc">多语言同源逐行对齐</text>
+  <text x="508" y="114" class="desc">逐行契约校验与完整性报告</text>
+  <text x="508" y="135" class="cmd">gametext &lt;游戏&gt; emit</text>
+  <rect x="504" y="158" width="180" height="28" rx="14" class="pill"/>
+  <text x="594" y="176" text-anchor="middle" class="pill-text">corpus/&lt;游戏&gt;/*.jsonl.zst</text>
+
+  <line x1="696" y1="85" x2="724" y2="85" class="arrow" marker-end="url(#ah)"/>
+
+  <!-- Stage 4 -->
+  <rect x="730" y="24" width="196" height="122" rx="10" class="card"/>
+  <text x="746" y="48" class="step">第 4 步 · 打包（可选）</text>
+  <text x="746" y="72" class="title">生成自描述文本包</text>
+  <text x="746" y="96" class="desc">按 gtd-bundle/1 打包</text>
+  <text x="746" y="114" class="desc">直接放进 FlowOCR 使用</text>
+  <text x="746" y="135" class="cmd">gametext &lt;游戏&gt; bundle</text>
+  <rect x="742" y="158" width="172" height="28" rx="14" class="pill"/>
+  <text x="828" y="176" text-anchor="middle" class="pill-text">out/&lt;游戏&gt;-&lt;版本&gt;-&lt;指纹&gt;.zip</text>
+</svg>

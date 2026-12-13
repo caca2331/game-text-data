@@ -2,6 +2,16 @@
 
 写给使用本仓库代码或产物包的人：每条说用户看得见的变化，以及要不要做什么。
 
+## 0.3.0（2026-12-12）
+
+- **星铁语料跟到 4.7.0**（先后登记 `rev 2`、`rev 3`）：新增 4.7.0 的任务、对话与短信，起名占位候选增 96 个并补上 4.6.0 时 TextMap 里还没有文本的 32 个候选（null 率 19.5% → 7.8%）；上游从 4.7.0 起删掉台词、任务、短信表里查不到文本的 hash 字段，缺口从 `*_unresolved` 转进 `*_no_hash`。原神 7.2.0 与绝区零 3.3.0 的语料不变。
+- **星铁的包多两张表**（4.7.0 `rev 3`），其余六张表的内容不变（不读新表的下游不用改）：
+  - 过场字幕 `cutscene_captions_*`（契约 `starrail.cutscene_captions/1`）：上游 `Config/CutSceneCaption/` 一段过场一行，`lines` 带每条字幕的起止秒数与文本，另记播放它的视频 / 过场。上游这个目录停在 4.0.0，之后的预渲染过场（4.7.0 时 138 个字幕文件）没有字幕可收。
+  - 阅读面板长文本 `readables_*`（契约 `starrail.readables/1`）：和原神的 `readables_*` 同一种形状（`id`、`source`、`text`），现在收书籍正文（`LocalbookConfig`，一卷一行），已在台词或过场字幕里的不收。
+  - 取数的 sparse 规则多了 `Config/CutSceneCaption/`：已有的快照要带取数跑一次 `snapshot`，或在快照里 `git sparse-checkout add /Config/CutSceneCaption/`
+    （快照是 `--filter=blob:none` 的浅克隆，这个目录的 blob 不在本地时 git 会按需联网拉，约 130 KB），否则 `all --no-fetch` 的报告记一条未解析记录、以硬失败结束。
+- **缺文本计数变化对比**：`emit` 结束时打印缺文本计数（`*_unresolved`、`*_no_hash`、`*_missing` 等）与上次产出的变化，`release` 时与上次发布的基线比（只打印，不改语料也不拦流水线）；原神与绝区零报告也同步单计没有 hash / key 的 `*_no_hash`。
+
 ## 0.2.1（2026-11-06）
 
 - 原神语料跟到 7.2.0（rev 3），新增这一版的任务对话、语音字幕等游戏文本。表和字段不变，语音字幕 `style` 多了战斗喊话、线索破译等取值。

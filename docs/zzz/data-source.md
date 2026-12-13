@@ -1,6 +1,6 @@
 # 上游数据源：ZenlessData（绝区零）
 
-本文记录上游的**实测事实**。数据于 **2026-09-09** 实测，快照 `e223d18a17`（3.2.0）。
+本文记录上游的**实测事实**（按需查阅；解析设计与运行流程见 [architecture.md](architecture.md) 与 [dev-guide.md](dev-guide.md)）。数据于 **2026-09-09** 实测，快照 `e223d18a17`（3.2.0）。
 
 ## 仓库
 
@@ -252,7 +252,7 @@ Data/ScriptConfig/Perform/Data/Chat/Chapter00/Main_Chat_Chapter00_3000001.asset
 
 维基的两个限制：只有英文；只覆盖有人写过的条目，所以**回答不了"有没有漏"**。
 
-校验结果与逐条分析见 [README 的"交叉校验"节](README.md)。一条值得记下的结论：
+校验结果与逐条分析见 [架构说明的交叉校验](architecture.md#交叉校验)。一条值得记下的结论：
 **维基用英文全名，游戏对话里用称呼，上游把两者存成不同的 key**——
 `Avatar_Female_Size01_Lucy_En_FullName` = `Luciana de Montefio`，而对话里是 `Lucy`。
 按全名比会误判成缺口。

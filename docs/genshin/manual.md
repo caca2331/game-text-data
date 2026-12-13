@@ -2,7 +2,7 @@
 
 `uv run gametext genshin all` 产出的东西长什么样、各字段什么意思。怎么跑见 [README](README.md#快速开始)。
 
-每个字段的类型、能否为 null、取值范围以内容契约 [`src/gametext/genshin/contract.py`](../../src/gametext/genshin/contract.py) 为准（规则见根架构说明的[内容契约](../architecture.md#内容契约)），本文讲各表的来历与取舍。
+每个字段的类型、能否为 null、取值范围以内容契约 [`src/gametext/genshin/contract.py`](https://github.com/caca2331/game-text-data/blob/main/src/gametext/genshin/contract.py) 为准（规则见根架构说明的[内容契约](../architecture.md#内容契约)），本文讲各表的来历与取舍。
 
 ## 输出
 
@@ -182,19 +182,6 @@ TextMap 里"像名词"的短串逐条照搬，一个 TextMapHash 一行：`{"id"
 
 ## 语种与压缩
 
-默认出**中英日三语**、产物 **zstd 压缩**：
+默认出**中英日三语**（`CHS` / `EN` / `JP`，注意日文和韩文沿用上游命名 `JP` / `KR`）、产物 **zstd 压缩**（体积见[磁盘占用](../manual/guide/options.md#磁盘占用)；TextMap 按语种挑取从 1235 MB 降到 219 MB）。
 
-```bash
-uv run gametext genshin all --langs chs,en,jp --compress zstd   # 这就是默认
-uv run gametext genshin all --langs chs                  # 只要中文
-uv run gametext genshin all --compress none              # 出原始 .jsonl
-```
-
-- 语种同时决定 `snapshot` **下载什么**：TextMap 里装着全部语种，只取需要的
-  从 1235 MB 降到 219 MB。**收窄只对下一次取数生效**，已有快照要重新克隆才变小。
-- 产物是 JSONL（UTF-8，一行一个 JSON 对象）；压缩后 `*.jsonl.zst`，391 MB → **41 MB**。
-  读端一律走 `jsonl.open_read`，先找 `.zst` 再找原始文件，对下游透明。
-- 基准语种 CHS 永远在列 —— 少了它就分不开"上游缺译"和"上游根本没这条"。
-
-依据与取舍（为什么是 zstd level 3、为什么 `corpus/genshin/` 里分文件压）见根架构说明的
-[产物格式](../architecture.md#产物格式jsonl--zstd)。
+完整可用语种（15 种）、`--langs` / `--compress` 用法与 Python 读取示例见[命令行选项、语种、压缩与磁盘管理](../manual/guide/options.md)；压缩取舍依据见根架构说明的[产物格式](../architecture.md#产物格式jsonl--zstd)。

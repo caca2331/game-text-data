@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 使用手册与快速上手
+    url: https://github.com/caca2331/game-text-data/blob/main/docs/manual/README.md
+    about: 安装步骤、第一次跑通、打包对接 FlowOCR 与完整功能说明
+  - name: 常见问题与排错
+    url: https://github.com/caca2331/game-text-data/blob/main/docs/manual/guide/faq.md
+    about: 拉取失败、升级缺目录、语种代码差异与报告读数排查

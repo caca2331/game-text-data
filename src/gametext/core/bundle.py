@@ -342,13 +342,18 @@ def release(game, data_dir: str, out_dir: str, bump: bool = False, note: str = "
     if rows and base["upstream"].get("commit") != rows[-1]["upstream_commit"]:
         raise BundleError("分布基线出自上游 %s，指纹表最后一次发布是 %s：基线该是上次发布那份，重新 --baseline-from"
                           % ((base["upstream"].get("commit") or "?")[:10], rows[-1]["upstream_commit"][:10]))
-    drifts = contract.drift(base["tables"], contract.profiles(_read_report(data_dir)))
+    report = _read_report(data_dir)
+    # 小缺口和缺口换形态，分布门槛看不出来：和上次发布的缺文本计数比，只打印、不拦。
+    # 在偏移检查之前算，被偏移拦下的那次也带上，决定 --accept-drift 时看得到
+    gaps = core_report.gap_lines({"upstream": base["upstream"], "per_lang": base["gaps"]} if base.get("gaps") else {},
+                                 report, since="上次发布", missing="分布基线里没记缺文本计数（旧基线）")
+    drifts = contract.drift(base["tables"], contract.profiles(report))
     accept_drift = accept_drift.strip()
     if "\t" in accept_drift or "\n" in accept_drift:
         raise BundleError("--accept-drift 不能带制表符或换行")
     if drifts and not accept_drift:
-        raise BundleError("与上次发布（%s）相比分布偏移：\n  %s\n确认是预期内的，就 --accept-drift \"<为什么>\""
-                          % (base["upstream"].get("version"), "\n  ".join(drifts[:40])))
+        raise BundleError("与上次发布（%s）相比分布偏移：\n  %s\n%s\n确认是预期内的，就 --accept-drift \"<为什么>\""
+                          % (base["upstream"].get("version"), "\n  ".join(drifts[:40]), gaps))
     if drifts:
         note = "; ".join(x for x in (note, "drift: " + accept_drift) if x)
     clash = [r for r in rows if r["upstream_commit"] == commit and r["langs"] == _langs_key(m) and r["rev"] == rev]
@@ -362,7 +367,7 @@ def release(game, data_dir: str, out_dir: str, bump: bool = False, note: str = "
                  "note": note or ("首次发布" if last == 0 else "")})
     _write_table(table, rows)
     write_profile(data_dir, profile)
-    return bundle(game, data_dir, out_dir, table), "记进表：rev %d（%s）" % (rev, table)
+    return bundle(game, data_dir, out_dir, table), "记进表：rev %d（%s）\n%s" % (rev, table, gaps)
 
 
 def _read_report(data_dir: str) -> dict:
@@ -389,7 +394,8 @@ def write_profile(data_dir: str, path: str) -> dict:
     up = report.get("upstream") or {}
     prof = {"upstream": {"version": up.get("version"), "commit": up.get("commit")},
             "contracts": {t: c["label"] for t, c in report["contract"].items()},
-            "tables": tables}
+            "tables": tables,
+            "gaps": core_report.gap_counters(report)}
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)  # 新加的游戏还没有 releases/<游戏>/
     tmp = path + ".tmp"
     with open(tmp, "w", encoding="utf-8", newline="\n") as f:

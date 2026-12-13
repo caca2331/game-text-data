@@ -75,6 +75,9 @@ class Emitter:
         """kind 区分统计口径：对话正文与元数据（标题、步骤描述等）的解析率
         差得很远，混在一个计数里会把对话的质量数字污染掉。"""
         if text_hash is None:
+            # 字段不在：本来就没有文本，或上游删掉了查不到的 hash（星铁 4.7.0 起这样做）。
+            # 计数才分得清"补齐了"与"删掉了"（emit 结束时与上次产出比，见 core.report.gap_changes）
+            self.per_lang[lang][kind + "_no_hash"] += 1
             return None
         if text_hash == 0:
             # 字段在但值为 0：黑屏、占位，本来就没有正文，不算未解析

@@ -1,0 +1,110 @@
+site_name: Game Text Data
+site_description: 从社区解包数据离线提取原神、崩坏：星穹铁道、绝区零的多语言对齐 JSONL 语料，并打包对接 FlowOCR。
+site_url: https://caca2331.github.io/game-text-data/
+repo_url: https://github.com/caca2331/game-text-data
+repo_name: caca2331/game-text-data
+docs_dir: docs
+
+# 锚点失效默认只报 info，--strict 拦不住；升到 warn 让它拦
+validation:
+  anchors: warn
+
+# 排除临时缓存目录（公开树不含维护者过程记录；本机预览时请基于不含私有目录的副本执行 mkdocs）
+exclude_docs: |
+  __pycache__/
+
+theme:
+  name: material
+  language: zh
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: light blue
+      accent: teal
+      toggle:
+        icon: material/brightness-7
+        name: 切换到深色模式
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: light blue
+      accent: teal
+      toggle:
+        icon: material/brightness-4
+        name: 切换到浅色模式
+
+plugins:
+  - search:
+      lang:
+        - zh
+        - en
+
+markdown_extensions:
+  - tables
+  - admonition
+  - attr_list
+  - toc:
+      permalink: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+
+# 后续接入英文版时启用 alternate 切换：
+# extra:
+#   alternate:
+#     - name: 中文
+#       link: /
+#       lang: zh
+#     - name: English
+#       link: /en/
+#       lang: en
+
+nav:
+  - 首页: manual/README.md
+  - 快速上手:
+      - 安装与环境: manual/quickstart/install.md
+      - 第一次跑通: manual/quickstart/first-run.md
+      - 三种常见用法: manual/quickstart/workflows.md
+  - 完整指南:
+      - 支持的游戏与语料总览: manual/guide/games.md
+      - 产物包、指纹与历史版本: manual/guide/bundle.md
+      - 命令行、语种与磁盘管理: manual/guide/options.md
+      - 常见问题与排错: manual/guide/faq.md
+  - 各游戏语料:
+      - 原神:
+          - 现状与快速开始: genshin/README.md
+          - 语料详解: genshin/manual.md
+      - 崩坏：星穹铁道:
+          - 现状与快速开始: starrail/README.md
+          - 语料详解: starrail/manual.md
+      - 绝区零:
+          - 现状与快速开始: zzz/README.md
+          - 语料详解: zzz/manual.md
+  - 开发文档:
+      - 文档地图: README.md
+      - 全仓库开发指南: dev-guide.md
+      - 全仓库架构说明: architecture.md
+      - 各游戏解析与开发:
+          - 原神 · 解析架构: genshin/architecture.md
+          - 原神 · 开发指南: genshin/dev-guide.md
+          - 星穹铁道 · 解析架构: starrail/architecture.md
+          - 星穹铁道 · 开发指南: starrail/dev-guide.md
+          - 绝区零 · 解析架构: zzz/architecture.md
+          - 绝区零 · 开发指南: zzz/dev-guide.md
+      - 实测附录与历史记录:
+          - 历史回归与调研台账: dev-records.md
+          - 原神 · 上游实测: genshin/data-source.md
+          - 星穹铁道 · 上游实测: starrail/data-source.md
+          - 绝区零 · 上游实测: zzz/data-source.md

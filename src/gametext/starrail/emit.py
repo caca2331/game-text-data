@@ -26,8 +26,9 @@ BASE_LANG = "CHS"
 # 上游文本里的动态占位符，形如 {TEXTJOIN#87}
 _TEXTJOIN = re.compile(r"\{TEXTJOIN#(\d+)\}")
 
-# 六份产物（报告逐份校验多语种对齐）
-OUTPUTS = ("missions", "dialogues", "messages", "sentences", "terms", "textjoins")
+# 八份产物（报告逐份校验多语种对齐）
+OUTPUTS = ("missions", "dialogues", "messages", "sentences", "terms", "textjoins",
+           "cutscene_captions", "readables")
 
 TERM_MAX_CHARS = 16
 """短名词的"短"：基准语种（CHS）≤ 16 字。和 genshin 同一个口径（那边的依据是去重后的
@@ -44,6 +45,14 @@ def is_term(chs) -> bool:
     不是句子或模板。用它的下游按自己的查询键去重、消歧。"""
     return bool(chs) and len(chs) <= TERM_MAX_CHARS and bool(TERM_NEED.search(chs)) \
         and not TERM_REJECT.search(chs)
+
+
+def normalize(text):
+    """阅读面板长文本的写法：TextMap 的换行是字面量 `\\n`，换成真换行，去掉首尾空白；空文本当作没有（None）。
+    与台词去重时两边都过这一道，比的是同一种写法。"""
+    if text is None:
+        return None
+    return text.replace("\\n", "\n").strip() or None
 
 
 def _iter_jsonl(path):
@@ -242,6 +251,58 @@ class Emitter:
         return {"id": r["id"], "default": r["default"],
                 "items": [self._text(table, h, lang, "textjoin_item") for h in r["items"]]}
 
+    def _caption_row(self, c, table, lang, meta):
+        """过场字幕的一行：一段过场，`lines` 按上游顺序（即时间顺序）。文本查询记 `caption`。"""
+        lines = [{"start": x["start"], "end": x["end"],
+                  "text": self._text(table, x["text_hash"], lang, "caption"),
+                  "position": x["position"]} for x in c["lines"]]
+        self.per_lang[lang]["caption_lines"] += len(lines)
+        return {"id": c["id"], "source": c["source"], "video_ids": c["video_ids"],
+                "cutscenes": c["cutscenes"], "lines": lines, "upstream": meta}
+
+    def _spoken_texts(self) -> set:
+        """基准语种里台词的正文（全量台词表与过场字幕，`normalize` 过），readables 去重用。"""
+        spoken = set()
+        for s in _iter_jsonl(os.path.join(self.build, "assembled_sentences.jsonl")):
+            spoken.add(normalize(self._base.get(s["text_hash"])))
+        for c in _iter_jsonl(os.path.join(self.build, "index", "cutscene_captions.jsonl")):
+            spoken.update(normalize(self._base.get(x["text_hash"])) for x in c["lines"])
+        spoken.discard(None)
+        return spoken
+
+    def _readable_items(self, items):
+        """只放行基准语种有文本、且这段文本不在台词里的条目（行集合只看基准语种，各语种天然相同）。
+
+        台词里已有的（全量台词表、过场字幕的正文，`normalize` 后整段相等）不收：下游把这张表叠加到画面上，
+        同一段字两张表都认领会抢。和原神的 `readables_*` 同一个口径（docs/starrail/manual.md「阅读面板长文本」）。"""
+        spoken = self._spoken_texts()
+        st = {"rows": Counter(), "spoken_dropped": Counter(), "base_missing": 0, "duplicate_text": 0}
+        self.stats["readables_selection"] = st
+        seen = set()
+        for item in items:
+            text = normalize(self._base.get(item["hash"]))
+            if text is None:
+                st["base_missing"] += 1
+                continue
+            if text in spoken:
+                st["spoken_dropped"][item["source"]] += 1
+                continue
+            st["duplicate_text"] += text in seen
+            seen.add(text)
+            st["rows"][item["source"]] += 1
+            yield item
+
+    def _readable_row(self, item, table, lang, meta):
+        """阅读面板长文本的一行：全文，`normalize` 过（字面量 `\\n` 换成真换行、去首尾空白）。
+        查询记 `readable`（`_text` 分出缺译与各语种均无）；写 null 的一律计 `readables_missing`，
+        按原因另计 `readables_missing_unresolved` / `readables_missing_empty`（查到了但只有空白），同原神。"""
+        raw = self._text(table, item["hash"], lang, "readable")
+        text = normalize(raw)
+        if text is None:
+            self.per_lang[lang]["readables_missing"] += 1
+            self.per_lang[lang]["readables_missing_" + ("unresolved" if raw is None else "empty")] += 1
+        return {"id": item["id"], "source": item["source"], "text": text}
+
     def _drop_unused_langs(self, kinds):
         """删掉不再产出的语种留下的旧文件。
 
@@ -318,6 +379,12 @@ class Emitter:
         paths["textjoins"] = self._emit_set(
             "textjoins", _iter_jsonl(os.path.join(self.build, "index", "textjoins.jsonl")),
             self._textjoin_row, tables, meta)
+        paths["cutscene_captions"] = self._emit_set(
+            "cutscene_captions", _iter_jsonl(os.path.join(self.build, "index", "cutscene_captions.jsonl")),
+            self._caption_row, tables, meta)
+        paths["readables"] = self._emit_set(
+            "readables", self._readable_items(_iter_jsonl(os.path.join(self.build, "index", "readables.jsonl"))),
+            self._readable_row, tables, meta)
 
         # 对话事件计数（各语种相同，取基准语种统计即可）
         for lang in textmap.LANGS:

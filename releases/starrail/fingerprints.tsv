@@ -1,3 +1,5 @@
 rev	upstream_version	upstream_commit	langs	fingerprint	released	note
 1	4.6.0	724b139d8c9c32d12552eb95745a4fee72bfe48b	en,ja,zh-Hans	sha256:f52dca4a021f297b8022b8d5e49f875232b231cbde18c8e70cafb83c3be73194	2026-10-02	首次公开（含短名词表 terms_*）
 2	4.6.0	724b139d8c9c32d12552eb95745a4fee72bfe48b	en,ja,zh-Hans	sha256:23eb5c623b2ee6651e5e5696b5adbbd07523d1e3ab30b517a2ea936495fed554	2026-10-06	加表：玩家起名候选表 textjoins（10-05）; drift: 新表：textjoins；其余表分布未偏移
+2	4.7.0	2c8a218502ebfccaf6e01675b0bdf6948d723bbb	en,ja,zh-Hans	sha256:f6c6ff9016f2c5816041ceb37e9234478852c6c833524271a7a293e2717b4756	2026-11-20	drift: 上游 4.7.0：起名占位候选多了 96 个（新任务）；4.6.0 时 32 个候选（84 处引用）的文本 TextMap 里还没有，4.7.0 补上了，候选 null 率 19.5% → 7.8%。另：上游起删掉查不到文本的 hash 字段，台词/任务/短信的缺口从 *_unresolved 转进 *_no_hash
+3	4.7.0	2c8a218502ebfccaf6e01675b0bdf6948d723bbb	en,ja,zh-Hans	sha256:d5560d74ccc0c42e05709105b032fa4f2a8a99c81244397bb7bb9b99479a1350	2026-12-10	加过场字幕 cutscene_captions 与阅读面板 readables 两张表; drift: 新加过场字幕 cutscene_captions 与阅读面板 readables 两张表（dev 3ad9d4a），其余六张表内容哈希与上次发布相同

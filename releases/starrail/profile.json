@@ -1,490 +1,673 @@
 {
  "contracts": {
+  "cutscene_captions": "starrail.cutscene_captions/1",
   "dialogues": "starrail.dialogues/1",
   "messages": "starrail.messages/1",
   "missions": "starrail.missions/1",
+  "readables": "starrail.readables/1",
   "sentences": "starrail.sentences/1",
   "terms": "starrail.terms/1",
   "textjoins": "starrail.textjoins/1"
  },
+ "gaps": {
+  "CHS": {
+   "caption_absent_upstream": 10,
+   "caption_lookups": 946,
+   "caption_unresolved": 10,
+   "location_absent_upstream": 505,
+   "location_lookups": 4705,
+   "location_no_hash": 9490,
+   "location_unresolved": 505,
+   "message_lookups": 14151,
+   "message_no_hash": 648,
+   "name_lookups": 1377,
+   "name_no_hash": 831,
+   "option_lookups": 3180,
+   "option_no_hash": 10830,
+   "readable_lookups": 1144,
+   "sentence_lookups": 248387,
+   "sentence_no_hash": 421,
+   "sentence_speaker_lookups": 177978,
+   "sentence_speaker_no_hash": 70830,
+   "speaker_lookups": 206413,
+   "speaker_no_hash": 78825,
+   "step_lookups": 17944,
+   "step_no_hash": 11984,
+   "text_lookups": 284312,
+   "text_no_hash": 137,
+   "textjoin_item_lookups": 712,
+   "textjoin_item_no_hash": 60
+  },
+  "EN": {
+   "caption_absent_upstream": 10,
+   "caption_lookups": 946,
+   "caption_unresolved": 10,
+   "location_absent_upstream": 505,
+   "location_lookups": 4705,
+   "location_no_hash": 9490,
+   "location_unresolved": 505,
+   "message_lookups": 14151,
+   "message_no_hash": 648,
+   "name_lookups": 1377,
+   "name_no_hash": 831,
+   "option_lookups": 3180,
+   "option_no_hash": 10830,
+   "readable_lookups": 1144,
+   "sentence_lookups": 248387,
+   "sentence_no_hash": 421,
+   "sentence_speaker_lookups": 177978,
+   "sentence_speaker_no_hash": 70830,
+   "speaker_lookups": 206413,
+   "speaker_no_hash": 78825,
+   "step_lookups": 17944,
+   "step_no_hash": 11984,
+   "terms_missing": 1,
+   "text_lookups": 284312,
+   "text_no_hash": 137,
+   "textjoin_item_lookups": 712,
+   "textjoin_item_no_hash": 60
+  },
+  "JP": {
+   "caption_absent_upstream": 10,
+   "caption_lookups": 946,
+   "caption_unresolved": 10,
+   "location_absent_upstream": 505,
+   "location_lookups": 4705,
+   "location_no_hash": 9490,
+   "location_unresolved": 505,
+   "message_lookups": 14151,
+   "message_no_hash": 648,
+   "name_lookups": 1377,
+   "name_no_hash": 831,
+   "option_lookups": 3180,
+   "option_no_hash": 10830,
+   "readable_lookups": 1144,
+   "sentence_lookups": 248387,
+   "sentence_no_hash": 421,
+   "sentence_speaker_lookups": 177978,
+   "sentence_speaker_no_hash": 70830,
+   "speaker_lookups": 206413,
+   "speaker_no_hash": 78825,
+   "step_lookups": 17944,
+   "step_no_hash": 11984,
+   "text_lookups": 284312,
+   "text_no_hash": 137,
+   "textjoin_item_lookups": 712,
+   "textjoin_item_no_hash": 60
+  }
+ },
  "tables": {
+  "cutscene_captions": {
+   "CHS": {
+    "enum_share": {
+     "lines[].position": {
+      "Center": 0.008457
+     }
+    },
+    "items": {
+     "cutscenes": 20,
+     "lines": 946,
+     "video_ids": 153
+    },
+    "null_rate": {
+     "lines[].position": 0.991543,
+     "lines[].text": 0.010571,
+     "upstream.version": 0.0
+    },
+    "rows": 173
+   },
+   "EN": {
+    "enum_share": {
+     "lines[].position": {
+      "Center": 0.008457
+     }
+    },
+    "items": {
+     "cutscenes": 20,
+     "lines": 946,
+     "video_ids": 153
+    },
+    "null_rate": {
+     "lines[].position": 0.991543,
+     "lines[].text": 0.010571,
+     "upstream.version": 0.0
+    },
+    "rows": 173
+   },
+   "JP": {
+    "enum_share": {
+     "lines[].position": {
+      "Center": 0.008457
+     }
+    },
+    "items": {
+     "cutscenes": 20,
+     "lines": 946,
+     "video_ids": 153
+    },
+    "null_rate": {
+     "lines[].position": 0.991543,
+     "lines[].text": 0.010571,
+     "upstream.version": 0.0
+    },
+    "rows": 173
+   }
+  },
   "dialogues": {
    "CHS": {
     "enum_share": {
      "events[].kind": {
-      "option": 0.105801,
-      "talk": 0.600898,
-      "trigger": 0.113396,
-      "wait": 0.179904
+      "option": 0.105782,
+      "talk": 0.602223,
+      "trigger": 0.112863,
+      "wait": 0.179132
      },
      "events[].reply.voice": {
-      "unvoiced": 0.912533,
-      "voiced": 0.087467
+      "unvoiced": 0.909402,
+      "voiced": 0.090598
      },
      "events[].voice": {
-      "generic": 0.002368,
-      "unknown": 2.1e-05,
-      "unvoiced": 0.873812,
-      "voiced": 0.123799
+      "generic": 0.002402,
+      "unknown": 2e-05,
+      "unvoiced": 0.870647,
+      "voiced": 0.126931
      }
     },
     "items": {
-     "events": 113099
+     "events": 115228
     },
     "null_rate": {
-     "events[].carrier": 0.088281,
-     "events[].reply": 0.139144,
-     "events[].reply.speaker": 0.056596,
-     "events[].reply.text": 0.000291,
-     "events[].reply.voice_id": 0.913212,
-     "events[].speaker": 0.290897,
-     "events[].text": 0.001338,
+     "events[].carrier": 0.090216,
+     "events[].reply": 0.137911,
+     "events[].reply.speaker": 0.055482,
+     "events[].reply.text": 0.000285,
+     "events[].reply.voice_id": 0.910069,
+     "events[].speaker": 0.291696,
+     "events[].text": 0.001312,
      "events[].trigger": 0.0,
-     "events[].voice_id": 0.886073,
-     "floor_id": 0.673794,
-     "group_id": 0.9455,
-     "interact_title": 0.9455,
-     "location": 0.710511,
+     "events[].voice_id": 0.882787,
+     "floor_id": 0.666784,
+     "group_id": 0.946671,
+     "interact_title": 0.946671,
+     "location": 0.704121,
      "upstream.version": 0.0
     },
-    "rows": 13890
+    "rows": 14195
    },
    "EN": {
     "enum_share": {
      "events[].kind": {
-      "option": 0.105801,
-      "talk": 0.600898,
-      "trigger": 0.113396,
-      "wait": 0.179904
+      "option": 0.105782,
+      "talk": 0.602223,
+      "trigger": 0.112863,
+      "wait": 0.179132
      },
      "events[].reply.voice": {
-      "unvoiced": 0.912533,
-      "voiced": 0.087467
+      "unvoiced": 0.909402,
+      "voiced": 0.090598
      },
      "events[].voice": {
-      "generic": 0.002368,
-      "unknown": 2.1e-05,
-      "unvoiced": 0.873812,
-      "voiced": 0.123799
+      "generic": 0.002402,
+      "unknown": 2e-05,
+      "unvoiced": 0.870647,
+      "voiced": 0.126931
      }
     },
     "items": {
-     "events": 113099
+     "events": 115228
     },
     "null_rate": {
-     "events[].carrier": 0.088281,
-     "events[].reply": 0.139144,
-     "events[].reply.speaker": 0.056596,
-     "events[].reply.text": 0.000291,
-     "events[].reply.voice_id": 0.913212,
-     "events[].speaker": 0.290897,
-     "events[].text": 0.001338,
+     "events[].carrier": 0.090216,
+     "events[].reply": 0.137911,
+     "events[].reply.speaker": 0.055482,
+     "events[].reply.text": 0.000285,
+     "events[].reply.voice_id": 0.910069,
+     "events[].speaker": 0.291696,
+     "events[].text": 0.001312,
      "events[].trigger": 0.0,
-     "events[].voice_id": 0.886073,
-     "floor_id": 0.673794,
-     "group_id": 0.9455,
-     "interact_title": 0.9455,
-     "location": 0.710511,
+     "events[].voice_id": 0.882787,
+     "floor_id": 0.666784,
+     "group_id": 0.946671,
+     "interact_title": 0.946671,
+     "location": 0.704121,
      "upstream.version": 0.0
     },
-    "rows": 13890
+    "rows": 14195
    },
    "JP": {
     "enum_share": {
      "events[].kind": {
-      "option": 0.105801,
-      "talk": 0.600898,
-      "trigger": 0.113396,
-      "wait": 0.179904
+      "option": 0.105782,
+      "talk": 0.602223,
+      "trigger": 0.112863,
+      "wait": 0.179132
      },
      "events[].reply.voice": {
-      "unvoiced": 0.912533,
-      "voiced": 0.087467
+      "unvoiced": 0.909402,
+      "voiced": 0.090598
      },
      "events[].voice": {
-      "generic": 0.002368,
-      "unknown": 2.1e-05,
-      "unvoiced": 0.873812,
-      "voiced": 0.123799
+      "generic": 0.002402,
+      "unknown": 2e-05,
+      "unvoiced": 0.870647,
+      "voiced": 0.126931
      }
     },
     "items": {
-     "events": 113099
+     "events": 115228
     },
     "null_rate": {
-     "events[].carrier": 0.088281,
-     "events[].reply": 0.139144,
-     "events[].reply.speaker": 0.056596,
-     "events[].reply.text": 0.000291,
-     "events[].reply.voice_id": 0.913212,
-     "events[].speaker": 0.290897,
-     "events[].text": 0.001338,
+     "events[].carrier": 0.090216,
+     "events[].reply": 0.137911,
+     "events[].reply.speaker": 0.055482,
+     "events[].reply.text": 0.000285,
+     "events[].reply.voice_id": 0.910069,
+     "events[].speaker": 0.291696,
+     "events[].text": 0.001312,
      "events[].trigger": 0.0,
-     "events[].voice_id": 0.886073,
-     "floor_id": 0.673794,
-     "group_id": 0.9455,
-     "interact_title": 0.9455,
-     "location": 0.710511,
+     "events[].voice_id": 0.882787,
+     "floor_id": 0.666784,
+     "group_id": 0.946671,
+     "interact_title": 0.946671,
+     "location": 0.704121,
      "upstream.version": 0.0
     },
-    "rows": 13890
+    "rows": 14195
    }
   },
   "messages": {
    "CHS": {
     "enum_share": {
      "sections[].items[].item_type": {
-      "Image": 0.005666,
-      "Link": 0.000291,
-      "Raid": 0.000145,
-      "Sticker": 0.046128,
-      "Text": 0.947552,
-      "Video": 0.000218
+      "Image": 0.005567,
+      "Link": 0.000286,
+      "Raid": 0.000143,
+      "Sticker": 0.045896,
+      "Text": 0.947894,
+      "Video": 0.000214
      },
      "sections[].items[].sender": {
-      "NPC": 0.65008,
-      "Player": 0.231077,
-      "PlayerAuto": 0.075984,
-      "System": 0.042859
+      "NPC": 0.651035,
+      "Player": 0.23055,
+      "PlayerAuto": 0.075089,
+      "System": 0.043326
      },
      "sections[].items[].voice": {
       "unknown": 1.0
      }
     },
     "items": {
-     "sections": 786,
-     "sections[].items": 13766,
-     "sections[].items[].next": 14301,
-     "sections[].start": 794
+     "sections": 801,
+     "sections[].items": 14010,
+     "sections[].items[].next": 14555,
+     "sections[].start": 809
     },
     "null_rate": {
      "contact": 0.0,
-     "sections[].items[].option_text": 0.772556,
-     "sections[].items[].text": 0.029493,
-     "signature": 0.294574,
+     "sections[].items[].option_text": 0.773019,
+     "sections[].items[].text": 0.02955,
+     "signature": 0.296578,
      "upstream.version": 0.0
     },
-    "rows": 774
+    "rows": 789
    },
    "EN": {
     "enum_share": {
      "sections[].items[].item_type": {
-      "Image": 0.005666,
-      "Link": 0.000291,
-      "Raid": 0.000145,
-      "Sticker": 0.046128,
-      "Text": 0.947552,
-      "Video": 0.000218
+      "Image": 0.005567,
+      "Link": 0.000286,
+      "Raid": 0.000143,
+      "Sticker": 0.045896,
+      "Text": 0.947894,
+      "Video": 0.000214
      },
      "sections[].items[].sender": {
-      "NPC": 0.65008,
-      "Player": 0.231077,
-      "PlayerAuto": 0.075984,
-      "System": 0.042859
+      "NPC": 0.651035,
+      "Player": 0.23055,
+      "PlayerAuto": 0.075089,
+      "System": 0.043326
      },
      "sections[].items[].voice": {
       "unknown": 1.0
      }
     },
     "items": {
-     "sections": 786,
-     "sections[].items": 13766,
-     "sections[].items[].next": 14301,
-     "sections[].start": 794
+     "sections": 801,
+     "sections[].items": 14010,
+     "sections[].items[].next": 14555,
+     "sections[].start": 809
     },
     "null_rate": {
      "contact": 0.0,
-     "sections[].items[].option_text": 0.772556,
-     "sections[].items[].text": 0.029493,
-     "signature": 0.294574,
+     "sections[].items[].option_text": 0.773019,
+     "sections[].items[].text": 0.02955,
+     "signature": 0.296578,
      "upstream.version": 0.0
     },
-    "rows": 774
+    "rows": 789
    },
    "JP": {
     "enum_share": {
      "sections[].items[].item_type": {
-      "Image": 0.005666,
-      "Link": 0.000291,
-      "Raid": 0.000145,
-      "Sticker": 0.046128,
-      "Text": 0.947552,
-      "Video": 0.000218
+      "Image": 0.005567,
+      "Link": 0.000286,
+      "Raid": 0.000143,
+      "Sticker": 0.045896,
+      "Text": 0.947894,
+      "Video": 0.000214
      },
      "sections[].items[].sender": {
-      "NPC": 0.65008,
-      "Player": 0.231077,
-      "PlayerAuto": 0.075984,
-      "System": 0.042859
+      "NPC": 0.651035,
+      "Player": 0.23055,
+      "PlayerAuto": 0.075089,
+      "System": 0.043326
      },
      "sections[].items[].voice": {
       "unknown": 1.0
      }
     },
     "items": {
-     "sections": 786,
-     "sections[].items": 13766,
-     "sections[].items[].next": 14301,
-     "sections[].start": 794
+     "sections": 801,
+     "sections[].items": 14010,
+     "sections[].items[].next": 14555,
+     "sections[].start": 809
     },
     "null_rate": {
      "contact": 0.0,
-     "sections[].items[].option_text": 0.772556,
-     "sections[].items[].text": 0.029493,
-     "signature": 0.294574,
+     "sections[].items[].option_text": 0.773019,
+     "sections[].items[].text": 0.02955,
+     "signature": 0.296578,
      "upstream.version": 0.0
     },
-    "rows": 774
+    "rows": 789
    }
   },
   "missions": {
    "CHS": {
     "enum_share": {
      "scripts[].events[].kind": {
-      "option": 0.204638,
-      "talk": 0.407699,
-      "trigger": 0.146447,
-      "wait": 0.241216
+      "option": 0.210213,
+      "talk": 0.396688,
+      "trigger": 0.148163,
+      "wait": 0.244935
      },
      "scripts[].events[].reply.voice": {
-      "generic": 0.003931,
-      "unknown": 7.3e-05,
-      "unvoiced": 0.607439,
-      "voiced": 0.388557
+      "generic": 0.003662,
+      "unknown": 6.8e-05,
+      "unvoiced": 0.587908,
+      "voiced": 0.408362
      },
      "scripts[].events[].voice": {
-      "generic": 0.001905,
-      "unknown": 0.000236,
-      "unvoiced": 0.683603,
-      "voiced": 0.314256
+      "generic": 0.001844,
+      "unknown": 0.000241,
+      "unvoiced": 0.681777,
+      "voiced": 0.316139
      },
      "sub_type": {
-      "Activity": 0.27793,
-      "Endmost": 0.005495,
-      "Game": 0.059982,
-      "Rogue": 0.000916,
-      "System": 0.031593,
-      "World": 0.01511
+      "Activity": 0.276721,
+      "Endmost": 0.005435,
+      "Game": 0.05933,
+      "Rogue": 0.000906,
+      "System": 0.03125,
+      "World": 0.014946
      },
      "type": {
-      "Branch": 0.710165,
-      "Companion": 0.030678,
-      "Daily": 0.043498,
-      "Gap": 0.048535,
-      "Main": 0.167125
+      "Branch": 0.709692,
+      "Companion": 0.030344,
+      "Daily": 0.043025,
+      "Gap": 0.048007,
+      "Main": 0.168931
      }
     },
     "items": {
      "next": 0,
-     "scripts": 13175,
-     "scripts[].events": 157361,
-     "steps": 14847
+     "scripts": 13740,
+     "scripts[].events": 163786,
+     "steps": 14964
     },
     "null_rate": {
-     "chapter_id": 0.623168,
-     "name": 0.375,
-     "scripts[].events[].carrier": 0.007866,
-     "scripts[].events[].reply": 0.146761,
-     "scripts[].events[].reply.speaker": 0.082836,
-     "scripts[].events[].reply.text": 7.3e-05,
-     "scripts[].events[].reply.voice_id": 0.605401,
-     "scripts[].events[].speaker": 0.319168,
+     "chapter_id": 0.623188,
+     "name": 0.376359,
+     "scripts[].events[].carrier": 0.007626,
+     "scripts[].events[].reply": 0.14345,
+     "scripts[].events[].reply.speaker": 0.078905,
+     "scripts[].events[].reply.text": 6.8e-05,
+     "scripts[].events[].reply.voice_id": 0.586009,
+     "scripts[].events[].speaker": 0.323411,
      "scripts[].events[].text": 1.4e-05,
-     "scripts[].events[].trigger": 0.000186,
-     "scripts[].events[].voice_id": 0.684047,
-     "steps[].desc": 0.407153,
-     "steps[].target": 0.400013,
-     "sub_type": 0.608974,
+     "scripts[].events[].trigger": 0.000174,
+     "scripts[].events[].voice_id": 0.682203,
+     "steps[].desc": 0.40397,
+     "steps[].target": 0.396886,
+     "sub_type": 0.611413,
      "upstream.version": 0.0,
-     "world_id": 0.138736
+     "world_id": 0.137228
     },
-    "rows": 2184
+    "rows": 2208
    },
    "EN": {
     "enum_share": {
      "scripts[].events[].kind": {
-      "option": 0.204638,
-      "talk": 0.407699,
-      "trigger": 0.146447,
-      "wait": 0.241216
+      "option": 0.210213,
+      "talk": 0.396688,
+      "trigger": 0.148163,
+      "wait": 0.244935
      },
      "scripts[].events[].reply.voice": {
-      "generic": 0.003931,
-      "unknown": 7.3e-05,
-      "unvoiced": 0.607439,
-      "voiced": 0.388557
+      "generic": 0.003662,
+      "unknown": 6.8e-05,
+      "unvoiced": 0.587908,
+      "voiced": 0.408362
      },
      "scripts[].events[].voice": {
-      "generic": 0.001905,
-      "unknown": 0.000236,
-      "unvoiced": 0.683603,
-      "voiced": 0.314256
+      "generic": 0.001844,
+      "unknown": 0.000241,
+      "unvoiced": 0.681777,
+      "voiced": 0.316139
      },
      "sub_type": {
-      "Activity": 0.27793,
-      "Endmost": 0.005495,
-      "Game": 0.059982,
-      "Rogue": 0.000916,
-      "System": 0.031593,
-      "World": 0.01511
+      "Activity": 0.276721,
+      "Endmost": 0.005435,
+      "Game": 0.05933,
+      "Rogue": 0.000906,
+      "System": 0.03125,
+      "World": 0.014946
      },
      "type": {
-      "Branch": 0.710165,
-      "Companion": 0.030678,
-      "Daily": 0.043498,
-      "Gap": 0.048535,
-      "Main": 0.167125
+      "Branch": 0.709692,
+      "Companion": 0.030344,
+      "Daily": 0.043025,
+      "Gap": 0.048007,
+      "Main": 0.168931
      }
     },
     "items": {
      "next": 0,
-     "scripts": 13175,
-     "scripts[].events": 157361,
-     "steps": 14847
+     "scripts": 13740,
+     "scripts[].events": 163786,
+     "steps": 14964
     },
     "null_rate": {
-     "chapter_id": 0.623168,
-     "name": 0.375,
-     "scripts[].events[].carrier": 0.007866,
-     "scripts[].events[].reply": 0.146761,
-     "scripts[].events[].reply.speaker": 0.082836,
-     "scripts[].events[].reply.text": 7.3e-05,
-     "scripts[].events[].reply.voice_id": 0.605401,
-     "scripts[].events[].speaker": 0.319168,
+     "chapter_id": 0.623188,
+     "name": 0.376359,
+     "scripts[].events[].carrier": 0.007626,
+     "scripts[].events[].reply": 0.14345,
+     "scripts[].events[].reply.speaker": 0.078905,
+     "scripts[].events[].reply.text": 6.8e-05,
+     "scripts[].events[].reply.voice_id": 0.586009,
+     "scripts[].events[].speaker": 0.323411,
      "scripts[].events[].text": 1.4e-05,
-     "scripts[].events[].trigger": 0.000186,
-     "scripts[].events[].voice_id": 0.684047,
-     "steps[].desc": 0.407153,
-     "steps[].target": 0.400013,
-     "sub_type": 0.608974,
+     "scripts[].events[].trigger": 0.000174,
+     "scripts[].events[].voice_id": 0.682203,
+     "steps[].desc": 0.40397,
+     "steps[].target": 0.396886,
+     "sub_type": 0.611413,
      "upstream.version": 0.0,
-     "world_id": 0.138736
+     "world_id": 0.137228
     },
-    "rows": 2184
+    "rows": 2208
    },
    "JP": {
     "enum_share": {
      "scripts[].events[].kind": {
-      "option": 0.204638,
-      "talk": 0.407699,
-      "trigger": 0.146447,
-      "wait": 0.241216
+      "option": 0.210213,
+      "talk": 0.396688,
+      "trigger": 0.148163,
+      "wait": 0.244935
      },
      "scripts[].events[].reply.voice": {
-      "generic": 0.003931,
-      "unknown": 7.3e-05,
-      "unvoiced": 0.607439,
-      "voiced": 0.388557
+      "generic": 0.003662,
+      "unknown": 6.8e-05,
+      "unvoiced": 0.587908,
+      "voiced": 0.408362
      },
      "scripts[].events[].voice": {
-      "generic": 0.001905,
-      "unknown": 0.000236,
-      "unvoiced": 0.683603,
-      "voiced": 0.314256
+      "generic": 0.001844,
+      "unknown": 0.000241,
+      "unvoiced": 0.681777,
+      "voiced": 0.316139
      },
      "sub_type": {
-      "Activity": 0.27793,
-      "Endmost": 0.005495,
-      "Game": 0.059982,
-      "Rogue": 0.000916,
-      "System": 0.031593,
-      "World": 0.01511
+      "Activity": 0.276721,
+      "Endmost": 0.005435,
+      "Game": 0.05933,
+      "Rogue": 0.000906,
+      "System": 0.03125,
+      "World": 0.014946
      },
      "type": {
-      "Branch": 0.710165,
-      "Companion": 0.030678,
-      "Daily": 0.043498,
-      "Gap": 0.048535,
-      "Main": 0.167125
+      "Branch": 0.709692,
+      "Companion": 0.030344,
+      "Daily": 0.043025,
+      "Gap": 0.048007,
+      "Main": 0.168931
      }
     },
     "items": {
      "next": 0,
-     "scripts": 13175,
-     "scripts[].events": 157361,
-     "steps": 14847
+     "scripts": 13740,
+     "scripts[].events": 163786,
+     "steps": 14964
     },
     "null_rate": {
-     "chapter_id": 0.623168,
-     "name": 0.375,
-     "scripts[].events[].carrier": 0.007866,
-     "scripts[].events[].reply": 0.146761,
-     "scripts[].events[].reply.speaker": 0.082836,
-     "scripts[].events[].reply.text": 7.3e-05,
-     "scripts[].events[].reply.voice_id": 0.605401,
-     "scripts[].events[].speaker": 0.319168,
+     "chapter_id": 0.623188,
+     "name": 0.376359,
+     "scripts[].events[].carrier": 0.007626,
+     "scripts[].events[].reply": 0.14345,
+     "scripts[].events[].reply.speaker": 0.078905,
+     "scripts[].events[].reply.text": 6.8e-05,
+     "scripts[].events[].reply.voice_id": 0.586009,
+     "scripts[].events[].speaker": 0.323411,
      "scripts[].events[].text": 1.4e-05,
-     "scripts[].events[].trigger": 0.000186,
-     "scripts[].events[].voice_id": 0.684047,
-     "steps[].desc": 0.407153,
-     "steps[].target": 0.400013,
-     "sub_type": 0.608974,
+     "scripts[].events[].trigger": 0.000174,
+     "scripts[].events[].voice_id": 0.682203,
+     "steps[].desc": 0.40397,
+     "steps[].target": 0.396886,
+     "sub_type": 0.611413,
      "upstream.version": 0.0,
-     "world_id": 0.138736
+     "world_id": 0.137228
     },
-    "rows": 2184
+    "rows": 2208
+   }
+  },
+  "readables": {
+   "CHS": {
+    "enum_share": {
+     "source": {
+      "LocalbookConfig": 1.0
+     }
+    },
+    "items": {},
+    "null_rate": {
+     "text": 0.0
+    },
+    "rows": 1144
+   },
+   "EN": {
+    "enum_share": {
+     "source": {
+      "LocalbookConfig": 1.0
+     }
+    },
+    "items": {},
+    "null_rate": {
+     "text": 0.0
+    },
+    "rows": 1144
+   },
+   "JP": {
+    "enum_share": {
+     "source": {
+      "LocalbookConfig": 1.0
+     }
+    },
+    "items": {},
+    "null_rate": {
+     "text": 0.0
+    },
+    "rows": 1144
    }
   },
   "sentences": {
    "CHS": {
     "enum_share": {
      "voice": {
-      "generic": 0.002537,
-      "unknown": 0.000221,
-      "unvoiced": 0.650273,
-      "voiced": 0.346969
+      "generic": 0.002496,
+      "unknown": 0.000217,
+      "unvoiced": 0.649232,
+      "voiced": 0.348056
      }
     },
     "items": {
-     "sources": 187546
+     "sources": 193919
     },
     "null_rate": {
-     "speaker": 0.284533,
-     "text": 0.001715,
+     "speaker": 0.284677,
+     "text": 0.001692,
      "upstream.version": 0.0,
-     "voice_id": 0.653268
+     "voice_id": 0.652186
     },
-    "rows": 244379
+    "rows": 248808
    },
    "EN": {
     "enum_share": {
      "voice": {
-      "generic": 0.002537,
-      "unknown": 0.000221,
-      "unvoiced": 0.650273,
-      "voiced": 0.346969
+      "generic": 0.002496,
+      "unknown": 0.000217,
+      "unvoiced": 0.649232,
+      "voiced": 0.348056
      }
     },
     "items": {
-     "sources": 187546
+     "sources": 193919
     },
     "null_rate": {
-     "speaker": 0.284533,
-     "text": 0.001715,
+     "speaker": 0.284677,
+     "text": 0.001692,
      "upstream.version": 0.0,
-     "voice_id": 0.653268
+     "voice_id": 0.652186
     },
-    "rows": 244379
+    "rows": 248808
    },
    "JP": {
     "enum_share": {
      "voice": {
-      "generic": 0.002537,
-      "unknown": 0.000221,
-      "unvoiced": 0.650273,
-      "voiced": 0.346969
+      "generic": 0.002496,
+      "unknown": 0.000217,
+      "unvoiced": 0.649232,
+      "voiced": 0.348056
      }
     },
     "items": {
-     "sources": 187546
+     "sources": 193919
     },
     "null_rate": {
-     "speaker": 0.284533,
-     "text": 0.001715,
+     "speaker": 0.284677,
+     "text": 0.001692,
      "upstream.version": 0.0,
-     "voice_id": 0.653268
+     "voice_id": 0.652186
     },
-    "rows": 244379
+    "rows": 248808
    }
   },
   "terms": {
@@ -494,7 +677,7 @@
     "null_rate": {
      "text": 0.0
     },
-    "rows": 118528
+    "rows": 124306
    },
    "EN": {
     "enum_share": {},
@@ -502,7 +685,7 @@
     "null_rate": {
      "text": 8e-06
     },
-    "rows": 118528
+    "rows": 124306
    },
    "JP": {
     "enum_share": {},
@@ -510,47 +693,47 @@
     "null_rate": {
      "text": 0.0
     },
-    "rows": 118528
+    "rows": 124306
    }
   },
   "textjoins": {
    "CHS": {
     "enum_share": {},
     "items": {
-     "items": 676
+     "items": 772
     },
     "null_rate": {
      "default": 0.0,
-     "items[]": 0.195266
+     "items[]": 0.07772
     },
-    "rows": 191
+    "rows": 203
    },
    "EN": {
     "enum_share": {},
     "items": {
-     "items": 676
+     "items": 772
     },
     "null_rate": {
      "default": 0.0,
-     "items[]": 0.195266
+     "items[]": 0.07772
     },
-    "rows": 191
+    "rows": 203
    },
    "JP": {
     "enum_share": {},
     "items": {
-     "items": 676
+     "items": 772
     },
     "null_rate": {
      "default": 0.0,
-     "items[]": 0.195266
+     "items[]": 0.07772
     },
-    "rows": 191
+    "rows": 203
    }
   }
  },
  "upstream": {
-  "commit": "724b139d8c9c32d12552eb95745a4fee72bfe48b",
-  "version": "4.6.0"
+  "commit": "2c8a218502ebfccaf6e01675b0bdf6948d723bbb",
+  "version": "4.7.0"
  }
 }

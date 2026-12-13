@@ -56,6 +56,73 @@ def contract_section(contracts, checked: dict) -> dict:
     return {t: {"label": contracts.label(t), "langs": per} for t, per in checked.items()}
 
 
+GAP_SUFFIXES = ("_unresolved", "_no_hash", "_absent_upstream", "_untranslated", "_missing")
+"""`per_lang` 里记"缺文本"的计数后缀：各游戏 emit 查文本时按这套命名记（`terms_missing` 等也算）。"""
+
+
+def _common_langs(old: dict, new: dict) -> list:
+    o = old.get("per_lang") or {}
+    return [lang for lang in new.get("per_lang") or {} if lang in o]
+
+
+def gap_changes(old: dict, new: dict) -> list:
+    """两份 report.json 之间，`per_lang` 里缺文本计数的变化，一个计数一行。
+
+    缺口的形态会随上游换：星铁 4.7.0 起上游把查不到文本的 hash 字段整个删掉，
+    `*_unresolved` 归零、缺口转进 `*_no_hash`，只看未解析率会以为补齐了。
+    所以不判断好坏，只把变了的计数都列出来给人看；只打印，不进报告和语料。
+    哪一类（`text`、`dialog`…）的缺口计数变了，同一类的 `_lookups` 也列上（不变也列），
+    给"未解析降了是补齐还是删掉"多一个对照。各语种相同时合成一行，不同时逐语种列出变了的那几个。"""
+    o, n = old.get("per_lang") or {}, new.get("per_lang") or {}
+    langs = _common_langs(old, new)
+
+    def pairs(k):
+        return {lang: (o[lang].get(k, 0), n[lang].get(k, 0)) for lang in langs}
+
+    gap_keys = {k for lang in langs for side in (o[lang], n[lang]) for k in side if k.endswith(GAP_SUFFIXES)}
+    changed = {k for k in gap_keys if any(a != b for a, b in pairs(k).values())}
+    kinds = {k[:-len(s)] for k in changed for s in GAP_SUFFIXES if k.endswith(s)}
+    lookups = {k + "_lookups" for k in kinds
+               if any(k + "_lookups" in side for lang in langs for side in (o[lang], n[lang]))}
+    out = []
+    for k in sorted(changed | lookups):
+        ps = pairs(k)
+        if len(set(ps.values())) == 1:
+            a, b = next(iter(ps.values()))
+            out.append("%s %d（不变）" % (k, a) if a == b else "%s %d → %d" % (k, a, b))
+        elif any(a != b for a, b in ps.values()):
+            out.append("%s：%s" % (k, "，".join("%s %d → %d" % (lang, *p) for lang, p in ps.items() if p[0] != p[1])))
+        else:  # 只有 _lookups 会走到这里：各语种取值不同但都没变
+            out.append("%s：各语种不变（%s）" % (k, "，".join("%s %d" % (lang, p[0]) for lang, p in ps.items())))
+    return out
+
+
+def gap_counters(report: dict) -> dict:
+    """report.json → {语种: 缺文本计数与查询数}：`gap_changes` 要的那部分 `per_lang`，存进发布基线用。"""
+    return {lang: {k: v for k, v in sorted(c.items()) if k.endswith(GAP_SUFFIXES) or k.endswith("_lookups")}
+            for lang, c in (report.get("per_lang") or {}).items()}
+
+
+def gap_lines(old: dict | None, new: dict, since: str = "上次产出",
+              missing: str = "语料目录里没有上次的报告") -> str:
+    """打印的"缺文本计数与 `since` 比"一节。emit 结束时 `old` 是同一语料目录里上一次的
+    report.json（没有就是空 dict，读不了——上次写到一半被打断——是 None）；release 时是
+    分布基线里存的那份（`since="上次发布"`）。"""
+    if old is None:
+        return "  缺文本计数：上次的报告读不了，不比"
+    if not old:
+        return "  缺文本计数：%s，不比" % missing
+    if not _common_langs(old, new):
+        return "  缺文本计数：与%s没有共同的语种，不比" % since
+    up = old.get("upstream") or {}
+    where = "%s（上游 %s @ %s）" % (since, up.get("version") or "?", (up.get("commit") or "?")[:10])
+    changes = gap_changes(old, new)
+    if not changes:
+        return "  缺文本计数：与%s相同" % where
+    return ("  缺文本计数与%s相比变了（不判好坏；怎么读见根架构说明的「内容契约」）：\n%s"
+            % (where, "\n".join("    " + c for c in changes)))
+
+
 def contract_line(report: dict) -> str:
     con = report.get("contract") or {}
     return ("  内容契约: %s；违反 %d 处"

@@ -5,7 +5,9 @@
     missions.jsonl   主任务 + 其引用到的 TalkSentenceID（按目录归属）
     dialogues.jsonl  **不属于任务**的对话脚本（NPC 闲聊、物件、模拟宇宙…），按来源分桶
     messages.jsonl   短信系统：联系人 -> 分节 -> 消息图（自带分支）
-    unparsed.jsonl   所有解析失败的记录
+    cutscene_captions.jsonl  过场字幕：一段过场一行，按时间排的字幕（caption_missing.json 是引用了、上游却没有的字幕文件）
+    readables.jsonl  阅读面板长文本的出处（现在只有书籍）：id、source、正文 hash
+    unparsed.jsonl   所有解析失败的记录（在 build/ 下）
 
 崩铁的数据是明文的，所以这里没有 genshin 那套结构推断 —— 直接按字段名取。
 但**归属**要小心：三个引用源都以 MainMissionID 作目录名（见 docs/starrail/data-source.md），
@@ -58,6 +60,16 @@ MESSAGE_TABLES = {
     "groups": "MessageGroupConfig.json",
     "contacts": "MessageContactsConfig.json",
 }
+
+
+# 过场字幕：每个文件是一段过场的字幕时间轴。谁播它记在两张表的 CaptionPath 里：
+# VideoConfig（预渲染视频 .usm）与 CutSceneConfig（实时过场）
+CAPTION_DIR = "Config/CutSceneCaption"
+CAPTION_REFERRERS = ("VideoConfig.json", "CutSceneConfig.json")
+
+# 阅读面板长文本的出处：书籍一卷一行（BookContent 是整卷正文）
+BOOK_TABLE = "LocalbookConfig.json"
+BOOK_SOURCE = "LocalbookConfig"
 
 
 def _load(path):
@@ -512,6 +524,130 @@ class Indexer:
         self.stats["message_sections_unused"] = len(set(sections) - used_sections)
         return self.stats["message_groups"]
 
+    # -------------------------------------------------------- 过场字幕
+
+    def _caption_refs(self):
+        """字幕文件路径 -> 播放它的视频 id 与实时过场名（`CaptionPath` 反查）。"""
+        refs = defaultdict(lambda: {"video_ids": set(), "cutscenes": set()})
+        for name in CAPTION_REFERRERS:
+            path = os.path.join(self.upstream, "ExcelOutput", name)
+            if not os.path.exists(path):
+                self.fail(name, "caption", "表不存在，过场字幕拿不到播放它的视频 / 过场")
+                continue
+            for row in _load(path):
+                cap = (row.get("CaptionPath") or "").replace("\\", "/")
+                if not cap:
+                    continue
+                if name == "VideoConfig.json":
+                    if row.get("VideoID") is not None:
+                        refs[cap]["video_ids"].add(row["VideoID"])
+                elif row.get("CutSceneName"):
+                    refs[cap]["cutscenes"].add(row["CutSceneName"])
+        return refs
+
+    def index_captions(self):
+        """过场字幕：`Config/CutSceneCaption/` 一个文件一段过场，`CaptionList` 是按时间排好的字幕
+        （`CaptionTextID` 是 TextMap hash，`StartTime` / `EndTime` 是相对过场开头的秒数）。
+
+        这批文本**不在台词表里**（4.7.0 实测 940 个 hash 与 TalkSentenceConfig 0 重合），所以要单独出表。
+        上游的这个目录停在 4.0.0：VideoConfig 指向的字幕文件有一百多个不在仓库里，路径与引用者落盘到
+        `caption_missing.json`、计数进报告，别当成解析失败（见 docs/starrail/data-source.md）。
+        """
+        out_path = os.path.join(self.out_dir, "cutscene_captions.jsonl")
+        base = os.path.join(self.upstream, *CAPTION_DIR.split("/"))
+        if not os.path.isdir(base):
+            self.fail(CAPTION_DIR, "root", "目录不存在（sparse 配置漏了？带取数跑一次，"
+                                           "或在快照里 git sparse-checkout add /%s/）" % CAPTION_DIR)
+            open(out_path, "w").close()   # 写空表：别让 emit 读到上一次剩下的
+            return
+        refs = self._caption_refs()
+        seen = set()
+        with open(out_path, "w", encoding="utf-8") as f:
+            for name in sorted(os.listdir(base), key=_caption_id):
+                if not name.endswith(".json"):
+                    continue
+                rel = CAPTION_DIR + "/" + name
+                seen.add(rel)
+                try:
+                    doc = _load(os.path.join(base, name))
+                except (OSError, ValueError) as e:
+                    self.fail(rel, "caption", "读不了或不是合法 JSON: %s" % e)
+                    continue
+                items = doc.get("CaptionList") if isinstance(doc, dict) else None
+                if not isinstance(items, list):
+                    self.fail(rel, "caption", "没有 CaptionList 列表",
+                              {"keys": sorted(doc) if isinstance(doc, dict) else None})
+                    continue
+                lines = []
+                for i, it in enumerate(items):
+                    start, end = it.get("StartTime"), it.get("EndTime")
+                    if start is None and i == 0:
+                        # 上游的 JSON 省略取默认值的字段：4.7.0 有 4 条没有 StartTime，都是文件里的第一条，
+                        # 即从过场开头出现。只认这一种省略，别的缺时间一律记失败、不伪造
+                        start = 0.0
+                        self.stats["caption_start_omitted"] += 1
+                    bad = _caption_time_problem(start, end)
+                    if bad:
+                        self.fail(rel, "caption", bad, {"index": i, "StartTime": start, "EndTime": end})
+                        continue
+                    lines.append({"start": start, "end": end,
+                                  "text_hash": _hash(it, "CaptionTextID"),
+                                  "position": it.get("Position")})
+                    self.stats["caption_with_position"] += it.get("Position") is not None
+                r = refs.get(rel) or {"video_ids": (), "cutscenes": ()}
+                if not (r["video_ids"] or r["cutscenes"]):
+                    self.stats["caption_files_unreferenced"] += 1
+                self.stats["caption_files"] += 1
+                self.stats["caption_lines"] += len(lines)
+                f.write(json.dumps({
+                    "id": _caption_id(name),
+                    "source": rel,
+                    "video_ids": sorted(r["video_ids"]),
+                    "cutscenes": sorted(r["cutscenes"]),
+                    "lines": lines,
+                }, ensure_ascii=False) + "\n")
+        if not self.stats["caption_files"]:
+            self.fail(CAPTION_DIR, "caption", "目录里一个字幕文件都没有（上游清空或改了位置？）",
+                      {"referenced": len(refs)})
+        missing = {p: {k: sorted(v) for k, v in r.items()}
+                   for p, r in sorted(refs.items()) if p not in seen}
+        self.stats["caption_refs"] = len(refs)
+        self.stats["caption_refs_missing_file"] = len(missing)
+        with open(os.path.join(self.out_dir, "caption_missing.json"), "w", encoding="utf-8") as f:
+            json.dump(missing, f, ensure_ascii=False, indent=2)
+
+    # -------------------------------------------------------- 阅读面板长文本
+
+    def index_readables(self):
+        """阅读面板长文本的出处：`readables.jsonl` 一行一条 {id, source, hash}，按 (source, id) 排。
+
+        现在只有书籍：`LocalbookConfig` 一行是阅读界面里的一卷（`BookContent` 是整卷正文的 hash；
+        系列名、卷名是短标签，不进这张表）。收不收（基准语种有没有文本、是不是台词里已有的）在 emit 定。
+        """
+        out_path = os.path.join(self.out_dir, "readables.jsonl")
+        path = os.path.join(self.upstream, "ExcelOutput", BOOK_TABLE)
+        if not os.path.exists(path):
+            self.fail(BOOK_TABLE, "readable", "表不存在，书籍正文拿不到")
+            open(out_path, "w").close()   # 写空表：别让 emit 读到上一次剩下的
+            return
+        rows = {}
+        for v in _load(path):
+            bid = v.get("BookID")
+            if bid is None:
+                self.fail(BOOK_TABLE, "readable", "条目缺 BookID", {"keys": sorted(v)})
+                continue
+            if bid in rows:
+                self.stats["book_duplicate"] += 1
+                continue
+            rows[bid] = _hash(v, "BookContent")
+        self.stats["books"] = len(rows)
+        if not rows:
+            self.fail(BOOK_TABLE, "readable", "表里一卷书都没有（上游改了表名或格式？）")
+        with open(out_path, "w", encoding="utf-8") as f:
+            for bid in sorted(rows):
+                f.write(json.dumps({"id": bid, "source": BOOK_SOURCE, "hash": rows[bid]},
+                                   ensure_ascii=False) + "\n")
+
     # --------------------------------------------------------
 
     def _parse_file(self, full: str, rel: str):
@@ -609,6 +745,27 @@ def _event_sentences(events) -> set:
             if isinstance(v, int):
                 out.add(v)
     return out
+
+
+def _is_seconds(v) -> bool:
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def _caption_time_problem(start, end):
+    """一条字幕的时间有什么问题（没有问题返回 None）：缺 / 不是数、结束早于开始。
+    4.7.0 全部 946 条都没有问题（首条省略 StartTime 的已在调用方按 0 补上）。"""
+    if not _is_seconds(start):
+        return "StartTime 缺失或不是数（只有文件第一条可以省略）"
+    if not _is_seconds(end):
+        return "EndTime 缺失或不是数"
+    if end < start:
+        return "EndTime 早于 StartTime"
+    return None
+
+
+def _caption_id(name: str) -> str:
+    """字幕文件名 -> 过场名：`CS_Chap00_Act210_Caption.json` -> `CS_Chap00_Act210`。"""
+    return name.removesuffix(".json").removesuffix("_Caption")
 
 
 def _bucket_of(rel: str) -> str:

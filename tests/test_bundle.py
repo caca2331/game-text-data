@@ -78,3 +78,57 @@ def test_release_refuses_corpus_from_other_commit(tmp_path):
     with pytest.raises(bundle.BundleError, match="重跑 all"):
         bundle.release(GAME, d, str(tmp_path / "out"), table=str(tmp_path / "fingerprints.tsv"),
                        profile=str(tmp_path / "profile.json"))
+
+
+def test_release_prints_gap_changes_against_baseline(tmp_path, monkeypatch):
+    """发布基线存缺文本计数；release 拿这次的和它比，只打印、不拦。"""
+    monkeypatch.setattr(bundle.core_report, "extractor_version", lambda game: {"git_head": "h"})
+    table, profile = str(tmp_path / "fingerprints.tsv"), str(tmp_path / "profile.json")
+
+    def with_gaps(d, **per):
+        rp = os.path.join(d, bundle.REPORT)
+        with open(rp, encoding="utf-8") as f:
+            r = json.load(f)
+        for lang in LANGS:
+            r["per_lang"][lang].update(per)
+        with open(rp, "w", encoding="utf-8") as f:
+            json.dump(r, f)
+        return d
+
+    base = with_gaps(corpus(str(tmp_path / "a"), "zstd"), text_unresolved=23, text_lookups=100, rows_rows=3)
+    prof = bundle.write_profile(base, profile)
+    assert prof["gaps"]["CHS"] == {"text_lookups": 100, "text_unresolved": 23}  # 只存缺文本计数与查询数
+
+    cur = with_gaps(corpus(str(tmp_path / "b"), "zstd", rows=4), text_unresolved=0, text_lookups=100)
+    _, msg = bundle.release(GAME, cur, str(tmp_path / "out"), table=table, profile=profile, today="2026-01-01")
+    assert "上次发布（上游 1.0.0" in msg and "text_unresolved 23 → 0" in msg and "text_lookups 100（不变）" in msg
+
+
+def test_release_with_old_baseline_without_gaps(tmp_path, monkeypatch):
+    monkeypatch.setattr(bundle.core_report, "extractor_version", lambda game: {"git_head": "h"})
+    profile = str(tmp_path / "profile.json")
+    bundle.write_profile(corpus(str(tmp_path / "a"), "zstd"), profile)
+    with open(profile, encoding="utf-8") as f:
+        p = json.load(f)
+    del p["gaps"]  # 加这一节之前写的基线
+    with open(profile, "w", encoding="utf-8") as f:
+        json.dump(p, f)
+    _, msg = bundle.release(GAME, corpus(str(tmp_path / "b"), "zstd", rows=4), str(tmp_path / "out"),
+                            table=str(tmp_path / "fingerprints.tsv"), profile=profile, today="2026-01-01")
+    assert "旧基线" in msg
+
+
+def test_drift_refusal_carries_gap_changes(tmp_path, monkeypatch):
+    """被分布偏移拦下时，报错里也带缺文本变化：决定 --accept-drift 前看得到。"""
+    monkeypatch.setattr(bundle.core_report, "extractor_version", lambda game: {"git_head": "h"})
+    profile = str(tmp_path / "profile.json")
+    bundle.write_profile(corpus(str(tmp_path / "a"), "zstd"), profile)
+    with open(profile, encoding="utf-8") as f:
+        p = json.load(f)
+    p["gaps"]["CHS"]["text_unresolved"] = 5
+    p["tables"]["gone"] = {"CHS": {"rows": 1, "items": {}, "null_rate": {}, "enum_share": {}}}  # 只在基线里的表 = 偏移
+    with open(profile, "w", encoding="utf-8") as f:
+        json.dump(p, f)
+    with pytest.raises(bundle.BundleError, match="(?s)分布偏移.*text_unresolved：CHS 5 → 0"):
+        bundle.release(GAME, corpus(str(tmp_path / "b"), "zstd"), str(tmp_path / "out"),
+                       table=str(tmp_path / "fingerprints.tsv"), profile=profile, today="2026-01-01")

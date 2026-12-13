@@ -53,9 +53,9 @@ uv run gametext genshin bundle --out corpus/genshin-7.2.0 --bundle-dir out/gensh
 ```
 
 如果浅克隆里没有这个提交，先按[跨版本回归](../dev-guide.md#跨版本回归)给 `upstream/genshin-7.2.0` 补取历史，再切换到指定提交。
-默认中、英、日三语应生成 `out/genshin-7.2.0/genshin-7.2.0-c95edd4bc412.zip`；在[原神指纹表](../../releases/genshin/fingerprints.tsv)核对 7.2.0 那一行。
+默认中、英、日三语应生成 `out/genshin-7.2.0/genshin-7.2.0-c95edd4bc412.zip`；在[原神指纹表](https://github.com/caca2331/game-text-data/blob/main/releases/genshin/fingerprints.tsv)核对 7.2.0 那一行。
 快照、中间产物和文本包都用独立目录，默认目录里给旧录像用的文件会保留。
-把 zip 放进 FlowOCR 数据目录的 `gametext/`，同一款游戏只留要用的版本。文本包自行生成，不随代码发布。
+把 zip 放进 FlowOCR 数据目录的 `gametext/`，同一款游戏只留要用的版本。文本包自行生成，不随代码发布。更多打包与历史版本复现说明见[产物包、指纹核对与复现历史版本](../manual/guide/bundle.md)。
 
 ## 文档
 
@@ -63,9 +63,9 @@ uv run gametext genshin bundle --out corpus/genshin-7.2.0 --bundle-dir out/gensh
 | --- | --- |
 | [manual.md](manual.md) | 产出的语料：文件、字段、各表的取舍、语种与压缩 |
 | [architecture.md](architecture.md) | 为什么这样解析：结构推断的判据、两道否决、流水线、报告、交叉校验、不做的事 |
-| [dev-guide.md](dev-guide.md) | 改代码后怎么验、版本更新、上游搬家、跨版本回归、磁盘 |
+| [dev-guide.md](dev-guide.md) | 改代码后怎么验、版本更新、上游搬家（跨版本回归的做法在根开发指南，历次实测在历史记录） |
 | [data-source.md](data-source.md) | 上游实测结构、字段样本、质量数字、陷阱清单 |
 
-代码在 [`src/gametext/genshin/`](../../src/gametext/genshin/)，必须保持的不变量在它旁边的 [AGENTS.md](../../src/gametext/genshin/AGENTS.md)。
+代码在 [`src/gametext/genshin/`](https://github.com/caca2331/game-text-data/tree/main/src/gametext/genshin)，必须保持的不变量在它旁边的 [AGENTS.md](https://github.com/caca2331/game-text-data/blob/main/src/gametext/genshin/AGENTS.md)。
 
-许可与用途见根 [README](../../README.md#许可)。
+许可与用途见根 [README](https://github.com/caca2331/game-text-data/blob/main/README.md#许可)。
