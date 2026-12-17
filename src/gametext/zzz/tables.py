@@ -428,25 +428,36 @@ class Messages:
 
 
 def scene_quest_edges(upstream, perform_ids, quest_ids, min_rate=0.3, min_hits=30,
-                      min_abs_hits=150):
+                      min_abs_hits=150, max_mode_share=0.9):
     """全表扫描找"桥表"：同一行里既有指向 Perform 的字段又有指向 Quest 的字段。
 
     不写死是哪几张表——版本更新新增了桥表也能自动接上。代价是要过一遍 204 MB。
+    两侧字段都不能是常量：单个 id 占命中数 90% 以上的是常量撞上了全集（`max_mode_share`，
+    见 `filecfg.ref_fields`；3.4.0 `TrialBattleQuest` 的假桥占 100%）。门槛放得高，是因为
+    "一个枢纽场景挂多数任务"这种真桥表也可能出现；真桥表目前离它很远：3.4.0 的
+    `ArchiveFileQuest` 每个场景只出现一两次，`ActivityBattleQuest` 最多的场景占约四分之一。
+    被否掉的字段在第三个返回值里，进报告。
     """
     edges = []
     sources = []
+    vetoed = []
     for name, _top, rows in filecfg.iter_tables(upstream):
+        p_veto, q_veto = [], []
         # 一张表自己的主键不是"对 Perform 的引用"——两个 id 空间重叠就会撞出假桥
         # （实测 KnowledgeConfig 的主键有 60% 落在 Perform id 里，纯属巧合）。
         # 任务侧不设这条：ArchiveFileQuest 正是以任务 id 为主键的合法桥表。
         own_id = filecfg.id_field(rows)
         pf = filecfg.ref_fields(rows, perform_ids, min_rate, min_hits,
                                 exclude={own_id} if own_id else (),
-                                min_abs_hits=min_abs_hits)
+                                min_abs_hits=min_abs_hits, max_mode_share=max_mode_share,
+                                vetoed=p_veto)
+        vetoed += [{"table": name, "side": "perform", **v} for v in p_veto]
         if not pf:
             continue
         qf = filecfg.ref_fields(rows, quest_ids, min_rate, min_hits,
-                                min_abs_hits=min_abs_hits)
+                                min_abs_hits=min_abs_hits, max_mode_share=max_mode_share,
+                                vetoed=q_veto)
+        vetoed += [{"table": name, "side": "quest", **v} for v in q_veto]
         qf = {f: v for f, v in qf.items() if f not in pf}
         if not qf:
             continue
@@ -463,4 +474,4 @@ def scene_quest_edges(upstream, perform_ids, quest_ids, min_rate=0.3, min_hits=3
         if n:
             sources.append({"table": name, "perform_field": p_field,
                             "quest_field": q_field, "edges": n})
-    return edges, sources
+    return edges, sources, vetoed

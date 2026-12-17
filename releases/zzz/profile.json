@@ -8,85 +8,91 @@
  },
  "gaps": {
   "CHS": {
-   "intro_absent_upstream": 86,
-   "intro_lookups": 1390,
-   "intro_no_hash": 19798,
-   "intro_unresolved": 86,
-   "loose_lookups": 142364,
+   "intro_absent_upstream": 88,
+   "intro_lookups": 1505,
+   "intro_no_hash": 20728,
+   "intro_unresolved": 88,
+   "loose_lookups": 149613,
    "option_absent_upstream": 59,
-   "option_lookups": 4759,
+   "option_lookups": 4909,
    "option_unresolved": 59,
-   "quest_lookups": 27824,
-   "quest_no_hash": 46146,
+   "quest_lookups": 29111,
+   "quest_no_hash": 48374,
    "speaker_absent_upstream": 3,
-   "speaker_lookups": 26022,
+   "speaker_lookups": 27918,
    "speaker_no_hash": 408,
    "speaker_unresolved": 3,
    "text_absent_upstream": 65,
-   "text_lookups": 257772,
+   "text_lookups": 270617,
    "text_unresolved": 65,
-   "title_absent_upstream": 86,
-   "title_lookups": 1390,
-   "title_no_hash": 19798,
-   "title_unresolved": 86
+   "title_absent_upstream": 88,
+   "title_lookups": 1505,
+   "title_no_hash": 20728,
+   "title_unresolved": 88
   },
   "EN": {
-   "intro_absent_upstream": 86,
-   "intro_lookups": 1390,
-   "intro_no_hash": 19798,
-   "intro_unresolved": 86,
-   "loose_lookups": 142364,
-   "loose_unresolved": 4758,
-   "loose_untranslated": 4758,
+   "intro_absent_upstream": 88,
+   "intro_lookups": 1505,
+   "intro_no_hash": 20728,
+   "intro_unresolved": 90,
+   "intro_untranslated": 2,
+   "loose_lookups": 149613,
+   "loose_unresolved": 6395,
+   "loose_untranslated": 6395,
    "option_absent_upstream": 59,
-   "option_lookups": 4759,
+   "option_lookups": 4909,
    "option_unresolved": 59,
-   "quest_lookups": 27824,
-   "quest_no_hash": 46146,
-   "quest_unresolved": 1434,
-   "quest_untranslated": 1434,
+   "quest_lookups": 29111,
+   "quest_no_hash": 48374,
+   "quest_unresolved": 2249,
+   "quest_untranslated": 2249,
    "speaker_absent_upstream": 3,
-   "speaker_lookups": 26022,
+   "speaker_lookups": 27918,
    "speaker_no_hash": 408,
-   "speaker_unresolved": 3,
-   "terms_missing": 2308,
+   "speaker_unresolved": 108,
+   "speaker_untranslated": 105,
+   "terms_missing": 3693,
    "text_absent_upstream": 65,
-   "text_lookups": 257772,
-   "text_unresolved": 89,
-   "text_untranslated": 24,
-   "title_absent_upstream": 86,
-   "title_lookups": 1390,
-   "title_no_hash": 19798,
-   "title_unresolved": 86
+   "text_lookups": 270617,
+   "text_unresolved": 544,
+   "text_untranslated": 479,
+   "title_absent_upstream": 88,
+   "title_lookups": 1505,
+   "title_no_hash": 20728,
+   "title_unresolved": 89,
+   "title_untranslated": 1
   },
   "JA": {
-   "intro_absent_upstream": 86,
-   "intro_lookups": 1390,
-   "intro_no_hash": 19798,
-   "intro_unresolved": 86,
-   "loose_lookups": 142364,
-   "loose_unresolved": 4460,
-   "loose_untranslated": 4460,
+   "intro_absent_upstream": 88,
+   "intro_lookups": 1505,
+   "intro_no_hash": 20728,
+   "intro_unresolved": 89,
+   "intro_untranslated": 1,
+   "loose_lookups": 149613,
+   "loose_unresolved": 6086,
+   "loose_untranslated": 6086,
    "option_absent_upstream": 59,
-   "option_lookups": 4759,
+   "option_lookups": 4909,
    "option_unresolved": 59,
-   "quest_lookups": 27824,
-   "quest_no_hash": 46146,
-   "quest_unresolved": 602,
-   "quest_untranslated": 602,
+   "quest_lookups": 29111,
+   "quest_no_hash": 48374,
+   "quest_unresolved": 1400,
+   "quest_untranslated": 1400,
    "speaker_absent_upstream": 3,
-   "speaker_lookups": 26022,
+   "speaker_lookups": 27918,
    "speaker_no_hash": 408,
-   "speaker_unresolved": 3,
-   "terms_missing": 2296,
+   "speaker_unresolved": 108,
+   "speaker_untranslated": 105,
+   "terms_missing": 3682,
    "text_absent_upstream": 65,
-   "text_lookups": 257772,
-   "text_unresolved": 80,
-   "text_untranslated": 15,
-   "title_absent_upstream": 86,
-   "title_lookups": 1390,
-   "title_no_hash": 19798,
-   "title_unresolved": 86
+   "text_lookups": 270617,
+   "text_unresolved": 610,
+   "text_untranslated": 545,
+   "title_absent_upstream": 88,
+   "title_lookups": 1505,
+   "title_no_hash": 20728,
+   "title_unresolved": 89,
+   "title_untranslated": 1
   }
  },
  "tables": {
@@ -94,257 +100,257 @@
    "CHS": {
     "enum_share": {
      "reason": {
-      "non_story": 0.196567,
-      "unmatched": 0.802773,
-      "unused": 0.00066
+      "non_story": 0.19263,
+      "unmatched": 0.806334,
+      "unused": 0.001036
      }
     },
     "items": {},
     "null_rate": {
-     "group": 0.925487,
-     "seq": 0.925487,
+     "group": 0.929097,
+     "seq": 0.929097,
      "text": 0.0,
      "upstream.version": 0.0
     },
-    "rows": 142364
+    "rows": 149613
    },
    "EN": {
     "enum_share": {
      "reason": {
-      "non_story": 0.196567,
-      "unmatched": 0.802773,
-      "unused": 0.00066
+      "non_story": 0.19263,
+      "unmatched": 0.806334,
+      "unused": 0.001036
      }
     },
     "items": {},
     "null_rate": {
-     "group": 0.925487,
-     "seq": 0.925487,
-     "text": 0.033421,
+     "group": 0.929097,
+     "seq": 0.929097,
+     "text": 0.042744,
      "upstream.version": 0.0
     },
-    "rows": 142364
+    "rows": 149613
    },
    "JA": {
     "enum_share": {
      "reason": {
-      "non_story": 0.196567,
-      "unmatched": 0.802773,
-      "unused": 0.00066
+      "non_story": 0.19263,
+      "unmatched": 0.806334,
+      "unused": 0.001036
      }
     },
     "items": {},
     "null_rate": {
-     "group": 0.925487,
-     "seq": 0.925487,
-     "text": 0.031328,
+     "group": 0.929097,
+     "seq": 0.929097,
+     "text": 0.040678,
      "upstream.version": 0.0
     },
-    "rows": 142364
+    "rows": 149613
    }
   },
   "messages": {
    "CHS": {
     "enum_share": {},
     "items": {
-     "nodes": 4640,
-     "nodes[].messages": 9290,
-     "nodes[].options": 4759,
-     "quests": 373
+     "nodes": 4767,
+     "nodes[].messages": 9513,
+     "nodes[].options": 4909,
+     "quests": 385
     },
     "null_rate": {
-     "nodes[].messages[].speaker": 0.044241,
-     "nodes[].messages[].text": 0.006997,
-     "nodes[].options[].goto_step": 0.023324,
-     "nodes[].options[].text": 0.012398,
+     "nodes[].messages[].speaker": 0.043204,
+     "nodes[].messages[].text": 0.006833,
+     "nodes[].options[].goto_step": 0.023019,
+     "nodes[].options[].text": 0.012019,
      "upstream.version": 0.0
     },
-    "rows": 975
+    "rows": 997
    },
    "EN": {
     "enum_share": {},
     "items": {
-     "nodes": 4640,
-     "nodes[].messages": 9290,
-     "nodes[].options": 4759,
-     "quests": 373
+     "nodes": 4767,
+     "nodes[].messages": 9513,
+     "nodes[].options": 4909,
+     "quests": 385
     },
     "null_rate": {
-     "nodes[].messages[].speaker": 0.044241,
-     "nodes[].messages[].text": 0.006997,
-     "nodes[].options[].goto_step": 0.023324,
-     "nodes[].options[].text": 0.012398,
+     "nodes[].messages[].speaker": 0.043204,
+     "nodes[].messages[].text": 0.007043,
+     "nodes[].options[].goto_step": 0.023019,
+     "nodes[].options[].text": 0.012019,
      "upstream.version": 0.0
     },
-    "rows": 975
+    "rows": 997
    },
    "JA": {
     "enum_share": {},
     "items": {
-     "nodes": 4640,
-     "nodes[].messages": 9290,
-     "nodes[].options": 4759,
-     "quests": 373
+     "nodes": 4767,
+     "nodes[].messages": 9513,
+     "nodes[].options": 4909,
+     "quests": 385
     },
     "null_rate": {
-     "nodes[].messages[].speaker": 0.044241,
-     "nodes[].messages[].text": 0.006997,
-     "nodes[].options[].goto_step": 0.023324,
-     "nodes[].options[].text": 0.012398,
+     "nodes[].messages[].speaker": 0.043204,
+     "nodes[].messages[].text": 0.007043,
+     "nodes[].options[].goto_step": 0.023019,
+     "nodes[].options[].text": 0.012019,
      "upstream.version": 0.0
     },
-    "rows": 975
+    "rows": 997
    }
   },
   "quests": {
    "CHS": {
     "enum_share": {},
     "items": {
-     "next_quests": 5606,
-     "prev_quests": 5563
+     "next_quests": 5895,
+     "prev_quests": 5849
     },
     "null_rate": {
-     "description": 0.288428,
-     "display_name": 0.975057,
+     "description": 0.287152,
+     "display_name": 0.971995,
      "finish": 1.0,
-     "name": 0.521766,
-     "target": 0.333987,
+     "name": 0.530941,
+     "target": 0.331419,
      "upstream.version": 0.0
     },
-    "rows": 14794
+    "rows": 15497
    },
    "EN": {
     "enum_share": {},
     "items": {
-     "next_quests": 5606,
-     "prev_quests": 5563
+     "next_quests": 5895,
+     "prev_quests": 5849
     },
     "null_rate": {
-     "description": 0.33446,
-     "display_name": 0.975057,
+     "description": 0.345615,
+     "display_name": 0.972188,
      "finish": 1.0,
-     "name": 0.543869,
-     "target": 0.362782,
+     "name": 0.562496,
+     "target": 0.386333,
      "upstream.version": 0.0
     },
-    "rows": 14794
+    "rows": 15497
    },
    "JA": {
     "enum_share": {},
     "items": {
-     "next_quests": 5606,
-     "prev_quests": 5563
+     "next_quests": 5895,
+     "prev_quests": 5849
     },
     "null_rate": {
-     "description": 0.314655,
-     "display_name": 0.975057,
+     "description": 0.326257,
+     "display_name": 0.972188,
      "finish": 1.0,
-     "name": 0.526768,
-     "target": 0.34345,
+     "name": 0.545977,
+     "target": 0.367426,
      "upstream.version": 0.0
     },
-    "rows": 14794
+    "rows": 15497
    }
   },
   "scenes": {
    "CHS": {
     "enum_share": {
      "kind": {
-      "13": 0.000499,
-      "Bubble": 0.137636,
-      "BubbleNpc": 0.005104,
-      "BubbleStory": 0.115283,
-      "Chat": 0.317043,
-      "ChatAudio": 0.003344,
-      "ChatPlus": 0.000352,
-      "GalGame": 0.04186
+      "13": 0.000478,
+      "Bubble": 0.131824,
+      "BubbleNpc": 0.004889,
+      "BubbleStory": 0.121878,
+      "Chat": 0.317225,
+      "ChatAudio": 0.004271,
+      "ChatPlus": 0.000337,
+      "GalGame": 0.043323
      },
      "quests[].via": {
-      "ActivityBattleQuestTemplateTb.json": 0.081081,
-      "ArchiveFileQuestTemplateTb.json": 0.918919
+      "ActivityBattleQuestTemplateTb.json": 0.073171,
+      "ArchiveFileQuestTemplateTb.json": 0.926829
      }
     },
     "items": {
-     "cast": 17140,
-     "lines": 248482,
-     "quests": 481
+     "cast": 18813,
+     "lines": 261104,
+     "quests": 533
     },
     "null_rate": {
      "cast[]": 0.0,
-     "group": 0.378879,
-     "intro": 0.961748,
-     "kind": 0.378879,
+     "group": 0.375776,
+     "intro": 0.960189,
+     "kind": 0.375776,
      "lines[].text": 0.0,
-     "title": 0.961748,
+     "title": 0.960189,
      "upstream.version": 0.0
     },
-    "rows": 34090
+    "rows": 35593
    },
    "EN": {
     "enum_share": {
      "kind": {
-      "13": 0.000499,
-      "Bubble": 0.137636,
-      "BubbleNpc": 0.005104,
-      "BubbleStory": 0.115283,
-      "Chat": 0.317043,
-      "ChatAudio": 0.003344,
-      "ChatPlus": 0.000352,
-      "GalGame": 0.04186
+      "13": 0.000478,
+      "Bubble": 0.131824,
+      "BubbleNpc": 0.004889,
+      "BubbleStory": 0.121878,
+      "Chat": 0.317225,
+      "ChatAudio": 0.004271,
+      "ChatPlus": 0.000337,
+      "GalGame": 0.043323
      },
      "quests[].via": {
-      "ActivityBattleQuestTemplateTb.json": 0.081081,
-      "ArchiveFileQuestTemplateTb.json": 0.918919
+      "ActivityBattleQuestTemplateTb.json": 0.073171,
+      "ArchiveFileQuestTemplateTb.json": 0.926829
      }
     },
     "items": {
-     "cast": 17140,
-     "lines": 248482,
-     "quests": 481
+     "cast": 18813,
+     "lines": 261104,
+     "quests": 533
     },
     "null_rate": {
-     "cast[]": 0.0,
-     "group": 0.378879,
-     "intro": 0.961748,
-     "kind": 0.378879,
-     "lines[].text": 9.7e-05,
-     "title": 0.961748,
+     "cast[]": 0.005581,
+     "group": 0.375776,
+     "intro": 0.960245,
+     "kind": 0.375776,
+     "lines[].text": 0.001827,
+     "title": 0.960217,
      "upstream.version": 0.0
     },
-    "rows": 34090
+    "rows": 35593
    },
    "JA": {
     "enum_share": {
      "kind": {
-      "13": 0.000499,
-      "Bubble": 0.137636,
-      "BubbleNpc": 0.005104,
-      "BubbleStory": 0.115283,
-      "Chat": 0.317043,
-      "ChatAudio": 0.003344,
-      "ChatPlus": 0.000352,
-      "GalGame": 0.04186
+      "13": 0.000478,
+      "Bubble": 0.131824,
+      "BubbleNpc": 0.004889,
+      "BubbleStory": 0.121878,
+      "Chat": 0.317225,
+      "ChatAudio": 0.004271,
+      "ChatPlus": 0.000337,
+      "GalGame": 0.043323
      },
      "quests[].via": {
-      "ActivityBattleQuestTemplateTb.json": 0.081081,
-      "ArchiveFileQuestTemplateTb.json": 0.918919
+      "ActivityBattleQuestTemplateTb.json": 0.073171,
+      "ArchiveFileQuestTemplateTb.json": 0.926829
      }
     },
     "items": {
-     "cast": 17140,
-     "lines": 248482,
-     "quests": 481
+     "cast": 18813,
+     "lines": 261104,
+     "quests": 533
     },
     "null_rate": {
-     "cast[]": 0.0,
-     "group": 0.378879,
-     "intro": 0.961748,
-     "kind": 0.378879,
-     "lines[].text": 6e-05,
-     "title": 0.961748,
+     "cast[]": 0.005581,
+     "group": 0.375776,
+     "intro": 0.960217,
+     "kind": 0.375776,
+     "lines[].text": 0.00208,
+     "title": 0.960217,
      "upstream.version": 0.0
     },
-    "rows": 34090
+    "rows": 35593
    }
   },
   "terms": {
@@ -354,28 +360,28 @@
     "null_rate": {
      "text": 0.0
     },
-    "rows": 129461
+    "rows": 136573
    },
    "EN": {
     "enum_share": {},
     "items": {},
     "null_rate": {
-     "text": 0.017828
+     "text": 0.02704
     },
-    "rows": 129461
+    "rows": 136573
    },
    "JA": {
     "enum_share": {},
     "items": {},
     "null_rate": {
-     "text": 0.017735
+     "text": 0.02696
     },
-    "rows": 129461
+    "rows": 136573
    }
   }
  },
  "upstream": {
-  "commit": "350db423359eb02d8d82a94c7a14f6351f90a823",
-  "version": "3.3.0"
+  "commit": "9989e32a43348f6d56f28f64a71b1eb9d0b0930a",
+  "version": "3.4.0"
  }
 }

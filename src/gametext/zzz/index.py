@@ -155,7 +155,7 @@ class Indexer:
         if perform is None or quest_cfg is None:
             self.cfg["scene_quest_edges"] = {"skipped": "缺少 Perform 或 Quest 表"}
             return {}
-        edges, sources = tablemod.scene_quest_edges(
+        edges, sources, vetoed = tablemod.scene_quest_edges(
             self.upstream, perform.ids, quest_cfg.ids)
         by_scene = defaultdict(list)
         for e in edges:
@@ -166,6 +166,7 @@ class Indexer:
             "edges": len(edges),
             "scenes_linked": len(by_scene),
             "sources": sorted(sources, key=lambda s: -s["edges"]),
+            "vetoed_constant_fields": vetoed,
         }
         return by_scene
 

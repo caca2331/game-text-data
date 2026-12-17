@@ -67,6 +67,11 @@ def build(snapshot, index_stats, assemble_stats, emit_result, out_path):
             "index 阶段有 %d 条**非预期**未解析记录，见 build/unparsed.jsonl"
             % unexpected
         )
+    if assemble_stats.get("failures_unexpected"):
+        hard.append(
+            "assemble 阶段有 %d 条**非预期**未解析记录，见 build/unparsed.jsonl"
+            % assemble_stats["failures_unexpected"]
+        )
 
     contract = emit_result.get("contract") or {}
     contract_hard, contract_warnings = core_report.contract_findings(CONTRACTS, contract, textmap.LANGS[0])

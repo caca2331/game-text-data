@@ -469,6 +469,36 @@ def pick_reference_paths(rows, min_gain=0.005):
     return picked
 
 
+def infer_row_id(rows, exclude=()):
+    """平铺表（ExcelBinOutput 的一张表）的行 id：每行都有、非零、取值两两不同的顶层整数字段。
+
+    表里的字段名同样会被混淆（7.3.0 起 `id` 在好几张表里成了混淆名），所以按形状认。
+    文本 hash 字段也逐行唯一，调用方把已认出的文本字段放进 exclude。
+    候选不是恰好一个就返回 (None, 原因)：宁可整张表判失败，也不拿错的字段当 id。
+    """
+    keys = sorted({k for r in rows for k in r} - set(exclude))
+    found = []
+    for key in keys:
+        vals = [r.get(key) for r in rows]
+        if all(isinstance(v, int) and not isinstance(v, bool) and v for v in vals) \
+                and len(set(vals)) == len(vals):
+            found.append(key)
+    if len(found) != 1:
+        return None, "行 id 的候选（每行都有、非零、两两不同的整数字段）应恰好一个，实有 %s" % found
+    return found[0], None
+
+
+def missing_names(rows, names):
+    """按明文名取的字段里，整张表一行都没有的那些。
+
+    ExcelBinOutput 的明文字段名会被混淆（7.3.0 的 Reminder、Localization），按名取的地方
+    一旦取不到就静默得到 None / 空集合。整张表都没有这个名字，几乎可以肯定是改名了，
+    不是取默认值省略（省略默认值的字段总有几行取非默认值）——调用方记成非预期失败。
+    """
+    present = {k for r in rows for k in r}
+    return [n for n in names if n not in present]
+
+
 def summarize_paths(rows):
     """去掉 values 集合，只留可序列化的证据，便于写进 report。"""
     return [{k: v for k, v in r.items() if k != "values"} for r in rows]

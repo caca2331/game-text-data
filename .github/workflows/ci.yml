@@ -1,4 +1,4 @@
-# 公开仓库的 CI：core 的测试、import 边界、文档检查（`uv run pytest`）。不跑提取：上游快照和语料都不在仓库里。
+# 公开仓库的 CI：core 的测试、import 边界、文档检查（`uv run pytest`），另加文档站的严格构建。不跑提取：上游快照和语料都不在仓库里。
 # dev_tools/publish.py 发布时先推到 ci-gate 分支，这个工作流全绿才把同一个提交推上 main（.publish.toml 的 ci_gate）。
 name: CI
 
@@ -28,3 +28,15 @@ jobs:
 
       - name: 测试
         run: uv run pytest
+
+  # 文档站严格构建（只构建、不部署）：和 docs.yml 同一条命令。部署在推 main 之后才跑，放进闸门才能在推 main 之前拦住死链、坏锚点。
+  docs-site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: 文档站严格构建
+        run: uvx --with "mkdocs<2" --with "mkdocs-material<10" mkdocs build --strict -d tmp/site

@@ -68,7 +68,7 @@
 
 - **对话按 schema signature 聚合**：以顶层 key 集合为单位汇总证据，单节点/空 talk 沿用同组结论（`Talk/Quest` 22 339 个文件只归为 4 种 signature）。正文评分必须同时看覆盖率与命中率（仅看命中率会和覆盖 4.3% 的说话人名打平；仅看覆盖率在 schema 2 命中率 0.71 时会误伤正文）。`DIALOG_UI_*`/`TALK_SHOW_*` 等明文枚举原样保留。
 - **扩展至全部 15 个 Talk 子目录**：`FreeGroup`/`NpcGroup` 的 next 跨文件、`NpcOther` 无 next，靠后备 `_id_by_uniqueness`（逐节点唯一且 TextMap 命中率接近 0）兜底，并配合[两道否决](#两道否决)防造垃圾。同一 `talkId` 的多份文件按 `dialog_id` 合并（仅取节点最多的一份曾漏 1465 条台词）。
-- **`BinOutput/CodexQuest/` 与 `ExcelBinOutput/`**：前者递归找「hash + 明文语义 tag」二元对象（全量 12 种 tag 见 [data-source.md](data-source.md)）；后者字段基本明文，直接按名取。
+- **`BinOutput/CodexQuest/` 与 `ExcelBinOutput/`**：前者递归找「hash + 明文语义 tag」二元对象（全量 12 种 tag 见 [data-source.md](data-source.md)）；后者字段基本明文，大多直接按名取；`ReminderExcelConfigData` 的全部字段与 `LocalizationExcelConfigData` 的行 id 在 7.3.0 成了混淆名，改为按值的形状认（行 id 用 `infer.infer_row_id`：每行都有、两两不同的整数字段；Reminder 各角色的判据见 `Indexer._reminder_layout`），每个角色恰好一个候选，否则整表判失败。
 - **`BinOutput/Quest` 按家族聚合**：7.1.0 省略默认值导致 4417 个文件拆成 1376 个 signature，改为按「共享任一键」求连通分量并族；不同 schema 混淆名不相交，明文键（`id` 等）会跨 schema 共享，所以主格式里 `mainQuestId` 重复时记非预期失败（7.0.0 主格式与遗留格式仍分属两族，7.1.0 只剩一族）。
 - **引用路径用贪心集合覆盖**：仅看命中率曾多收 5748 条假引用；贪心集合覆盖（新增覆盖 < 0.5% 停止）实测只选唯一真路径（`quest_talk_refs == quest_talk_hit == 21960`，零悬空），正确拒绝仅增 42 个 id 的内部分支列表。
 - **步骤与标题描述双源回落**：`QuestExcelConfigData` 的 `stepDescTextMapHash` / `guideTipsTextMapHash` 为死字段（17 814 条只有 698 条查得到文本，解出来还是剧情简介而非步骤），步骤文本全取 `BinOutput/Quest`（命中 99.97%，步骤数 31 045）；主任务标题/描述优先用 Excel hash，查不到时回落 BinOutput hash。
@@ -113,7 +113,7 @@
 ## 报告与校验
 
 `corpus/genshin/report.json` 每次 `emit` 生成：
-- **硬失败（非零退出）**：任一产物各语种行数或逐行 id 不一致、`failures_unexpected > 0`（含语音字幕推断失败、Voice 映射缺源/歧义、Readable 语种目录缺失）、输出主任务数少于上游。
+- **硬失败（非零退出）**：任一产物各语种行数或逐行 id 不一致、index 或 assemble 阶段 `failures_unexpected > 0`（含语音字幕推断失败、Voice 映射缺源/歧义、Readable 语种目录缺失、按明文名取的 Excel 字段整表缺失）、输出主任务数少于上游。
 - **区分「上游缺译」与「解析失败」**：查不到文本时回查 CHS——CHS 有而本语种无为上游未本地化（多为 `$HIDDEN`/`test`，记录不报警）；全语种均无才值得报警，避免非中文未解析率虚高至 40%（6.6.0 实测：EN 缺的 1665 条标题里 93% 的中文原文就是 `$HIDDEN` / `(test)` / `$UNRELEASED`，EN 这类上游未本地化的有 12 000 余条）。
 - **告警项（抓回归，不阻断）**：各语种未命中数、`null` 节点数、悬空 `next`、空对话任务数、未引用 talk 数、悬空 talk 引用数。
 

@@ -90,7 +90,7 @@ corpus/genshin/
 
 边走边说的对白——派蒙在路上的吐槽、比赛里队友的喊话、战斗喊话——**不在任何 Talk 里**，
 但就在屏幕下方的字幕带上（带名牌）。它们在 `ExcelBinOutput/ReminderExcelConfigData.json`，
-每行一句，`nextReminderId` 串成一段。一条链一行：
+每行一句，按上游的下一句字段（`nextReminderId`，7.3.0 起是混淆名）串成一段。一条链一行：
 
 ```json
 {"id": 1110274, "lines": [

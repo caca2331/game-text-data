@@ -4,7 +4,7 @@
     talks.jsonl    每行一个 talk：talkId + 归一化的对话节点
     quests.jsonl   每行一个主任务：mainQuestId + 子任务 + 引用的 talkId
     voices.json    Dialog / DungeonReminder 的有配音 id 集合（Items ∪ Lut）
-    reminders.jsonl 每行一条语音字幕链（ReminderExcelConfigData，按 nextReminderId 串）
+    reminders.jsonl 每行一条语音字幕链（ReminderExcelConfigData，按 next 字段串）
     pronouns.jsonl 每行一个按性别取的键 + TextMapHash（ManualTextMapConfigData 里 INFO_MALE_* / INFO_FEMALE_* 那些）
     readables.jsonl 每行一条阅读面板长文本的出处：Readable/ 各语种的文件名，或配置表行的 TextMapHash
     unparsed.jsonl 所有推断/归一化失败的记录（这个在 build/ 下）
@@ -99,6 +99,7 @@ class Indexer:
         self.textmap = TextMap.load(upstream, lang)
         self.failures = []
         self.stats = Counter()
+        self._reminders = None      # `_reminder_layout` 的结果，推一次共用
 
     # ------------------------------------------------------------ talks
 
@@ -278,18 +279,27 @@ class Indexer:
 
     # ----------------------------------------------------------- quests
 
+    # MainQuestExcelConfigData 里按明文名取的字段（行 id 与写进产物的元数据）
+    MAIN_QUEST_NAMES = ("id", "titleTextMapHash", "descTextMapHash", "chapterId", "series", "mainQuestTag")
+
+    def _require_names(self, source, rows, names):
+        """按明文名取的字段整张表都没有就记非预期失败（见 `infer.missing_names`），返回缺的名字。"""
+        missing = infer.missing_names(rows, names)
+        for name in missing:
+            self.failures.append(infer.Failure(
+                source, "excel_field", "明文字段 %s 整张表都没有（多半被混淆了），按名取会静默得到空值" % name))
+        return missing
+
     def index_quests(self, talk_ids):
         """归一化 BinOutput/Quest，建立 主任务 -> (子任务, talk) 的映射。
 
         字段路径靠 `infer.infer_id_paths` 用两个明文 id 宇宙锚定：
         主任务 id 来自 MainQuestExcelConfigData，talkId 来自上一步。
         """
-        main_quests = {
-            q["id"]: q
-            for q in _load(os.path.join(
-                self.upstream, "ExcelBinOutput", "MainQuestExcelConfigData.json"))
-            if "id" in q
-        }
+        source = "ExcelBinOutput/MainQuestExcelConfigData.json"
+        excel_rows = _load(os.path.join(self.upstream, source))
+        self._require_names(source, excel_rows, self.MAIN_QUEST_NAMES)
+        main_quests = {q["id"]: q for q in excel_rows if "id" in q}
         self.stats["excel_main_quests"] = len(main_quests)
 
         root = os.path.join(self.upstream, "BinOutput", "Quest")
@@ -500,38 +510,46 @@ class Indexer:
     # hash 查不到文本——7.0.0 实测命中 83%。正文字段仍按 infer 的默认门槛 0.9。
     REMINDER_SPEAKER_MIN_HIT = 0.5
 
-    def index_voices(self):
-        """在已归一化的 Talk 与明文 Reminder id 集合上推断语音映射参数。"""
-        dialog_ids = set()
-        with open(os.path.join(self.out_dir, "talks.jsonl"), encoding="utf-8") as f:
-            for line in f:
-                dialog_ids.update(d["dialog_id"] for d in json.loads(line)["dialog"])
-        reminders = _load(os.path.join(
-            self.upstream, "ExcelBinOutput", "ReminderExcelConfigData.json"))
-        self.voice_ids, stats, failures = voice.load(self.upstream, {
-            "Dialog": dialog_ids, "DungeonReminder": {r["id"] for r in reminders}})
-        for key, value in stats.items():
-            self.stats[key] = value
-        self.failures.extend(failures)
-        with open(os.path.join(self.out_dir, "voices.json"), "w", encoding="utf-8") as f:
-            json.dump({t: sorted(ids) for t, ids in self.voice_ids.items()}, f)
+    # 显示时长字段：非零的行占全表的最低比例（7.0.0–7.3.0 实测 98.6%–98.7%）
+    REMINDER_SHOW_TIME_MIN_COVER = 0.9
 
-    # 表省略默认值时补回的值（见 `index_reminders`）。`style` 的缺省是 `Normal`：7.1.0 里
-    # 显式的 `Normal` 一行都没有，缺 `style` 的行在 7.0.0 里正是 `Normal`。
-    REMINDER_DEFAULTS = {"hasAudio": False, "style": "Normal", "showTime": 0, "delay": 0}
+    # 上屏样式的取值是 PascalCase 的枚举名（`Normal`、`Banner`…）；同表别的字符串字段是
+    # 小写开头的位置标记（`quest`、`top`）、带下划线的特效 / 语音名或资源路径
+    REMINDER_STYLE_VALUE = re.compile(r"[A-Z][A-Za-z0-9]*")
 
-    def index_reminders(self):
-        """`ReminderExcelConfigData`：边玩边说的语音字幕（派蒙在路上的吐槽、比赛里队友的
-        对白、战斗喊话…），**不在任何 Talk 里**，但就在屏幕下方的字幕带上。
+    # 表省略默认值时补回的值（见 `index_reminders`），按字段角色记。`style` 的缺省是 `Normal`：
+    # 7.1.0 里显式的 `Normal` 一行都没有，缺 `style` 的行在 7.0.0 里正是 `Normal`。
+    REMINDER_DEFAULTS = {"has_audio": False, "style": "Normal", "show_time": 0, "delay": 0}
 
-        明文字段只有 `id` / `nextReminderId`（链）/ `showTime` / `delay` / `hasAudio` /
-        `style`；说话人与正文是两个混淆的 hash 字段，照 `_infer_text_layout` 的办法
-        **按文本长度中位数区分**（正文长、说话人短），不认字段名。一条链是一段对白：
-        链头 = 不被任何 `nextReminderId` 指向的 id。
+    def _reminder_layout(self):
+        """`ReminderExcelConfigData` 的行与各字段角色（只推一次，`index_voices` 与
+        `index_reminders` 共用）。返回 (rows, {角色: 字段名})；推不出返回 (rows, None)，
+        失败已记进 failures。
+
+        字段名不可信：7.0.0 正文与说话人是混淆名，7.1.0 起它们成了明文，7.3.0 起反过来，
+        `id` / `nextReminderId` / `showTime` / `delay` / `style` 都成了混淆名（只剩
+        `hasAudio`）。所以全部按值的形状认（不变量 1），每个角色都要恰好一个候选，
+        否则整张表判失败（不变量 6）：
+        - 正文 / 说话人：TextMap 命中的 hash 字段，按文本长度中位数区分（正文长、说话人短）
+        - id：每行都有、两两不同的整数（`infer.infer_row_id`）
+        - next：非零值几乎全落在 id 集合里的整数字段，取命中最多的
+        - 显示时长：数值字段，非零的行占全表 90% 以上
+        - 延迟：带小数秒的数值字段（另几个数值字段只有整数：计数、别的表的 id）
+        - 样式：取值全是 PascalCase 枚举名的字符串字段
+        - 有无配音：值为 true 最多的布尔字段，且至少是第二名的两倍
         """
-        path = os.path.join(self.upstream, "ExcelBinOutput", "ReminderExcelConfigData.json")
-        rows = _load(path)
+        if self._reminders is not None:
+            return self._reminders
+        source = "ExcelBinOutput/ReminderExcelConfigData.json"
+        rows = _load(os.path.join(self.upstream, source))
         self.stats["reminder_rows"] = len(rows)
+
+        def fail(reason, **detail):
+            self.failures.append(infer.Failure(source, "reminder_layout", reason, detail))
+            self.stats["reminder_failed"] = 1
+            self._reminders = rows, None
+            return self._reminders
+
         fields = infer.infer_text_paths(rows, self.textmap.get, min_hit=0.0)
         fields = [f for f in fields if "[]" not in f["path"] and "." not in f["path"]]
         content = [f for f in fields if f["hit_rate"] >= 0.9]
@@ -542,16 +560,97 @@ class Indexer:
         # 否决规则：正文必须明显长于说话人，否则多半是认错了字段（两个都是正文、或者
         # 说话人字段消失了），宁可整张表判失败，也不产出一份说话人与正文颠倒的语料
         if not content or not speaker or content["median_len"] < 3 * max(1, speaker["median_len"]):
-            self.failures.append(infer.Failure(
-                "ExcelBinOutput/ReminderExcelConfigData.json", "reminder_layout",
-                "推不出正文 / 说话人两个文本字段", {"candidates": fields[:6]}))
-            self.stats["reminder_failed"] = 1
+            return fail("推不出正文 / 说话人两个文本字段", candidates=fields[:6])
+        texts = {f["path"] for f in fields if f["hit_rate"] >= self.REMINDER_SPEAKER_MIN_HIT}
+        roles = {"content": content["path"], "speaker": speaker["path"]}
+
+        rid, why = infer.infer_row_id(rows, exclude=texts)
+        if not rid:
+            return fail(why)
+        roles["id"] = rid
+        ids = {r[rid] for r in rows}
+
+        def values(key):
+            return [r[key] for r in rows if key in r]
+
+        def nonzero(vals):
+            return [v for v in vals if v not in (0, False, "")]
+
+        def numeric(vals):
+            return vals and all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in vals)
+
+        def only(role, found):
+            if len(found) != 1:
+                fail("%s 字段的候选应恰好一个，实有 %s" % (role, found))
+                return None
+            roles[role] = found[0]
+            return found[0]
+
+        rest = sorted({k for r in rows for k in r} - texts - {rid})
+        hits = {k: sum(1 for v in nonzero(values(k)) if _is_int(v) and v in ids) for k in rest}
+        refs = [k for k in rest if hits[k] and hits[k] >= 0.9 * len(nonzero(values(k)))]
+        refs.sort(key=lambda k: -hits[k])
+        # next 之外偶有几行指向别的 reminder 的整数字段（7.3.0 有两个各 3 行）：要求头名远多于次名
+        if not refs or (len(refs) > 1 and hits[refs[1]] * 2 > hits[refs[0]]):
+            return fail("next 字段推不出或有歧义", candidates={k: hits[k] for k in refs})
+        roles["next"] = refs[0]
+        rest.remove(refs[0])
+
+        nums = [k for k in rest if numeric(values(k))]
+        if not only("show_time", [k for k in nums if len(nonzero(values(k)))
+                                  >= self.REMINDER_SHOW_TIME_MIN_COVER * len(rows)]):
+            return self._reminders
+        if not only("delay", [k for k in nums if k != roles["show_time"] and any(
+                isinstance(v, float) and not v.is_integer() for v in values(k))]):
+            return self._reminders
+        strs = [k for k in rest if values(k) and all(isinstance(v, str) for v in values(k))]
+        if not only("style", [k for k in strs if nonzero(values(k)) and all(
+                self.REMINDER_STYLE_VALUE.fullmatch(v) for v in nonzero(values(k)))]):
+            return self._reminders
+        trues = {k: sum(1 for v in values(k) if v is True) for k in rest
+                 if values(k) and all(isinstance(v, bool) for v in values(k))}
+        audio = sorted(trues, key=lambda k: -trues[k])
+        if not audio or not trues[audio[0]] or (len(audio) > 1 and trues[audio[1]] * 2 > trues[audio[0]]):
+            return fail("有无配音字段推不出或有歧义", candidates=trues)
+        roles["has_audio"] = audio[0]
+
+        self.stats["reminder_fields"] = {"content": infer.summarize_paths([content]),
+                                         "speaker": infer.summarize_paths([speaker]),
+                                         **{k: v for k, v in roles.items() if k not in ("content", "speaker")}}
+        self._reminders = rows, roles
+        return self._reminders
+
+    def index_voices(self):
+        """在已归一化的 Talk 与 Reminder id 集合上推断语音映射参数。"""
+        dialog_ids = set()
+        with open(os.path.join(self.out_dir, "talks.jsonl"), encoding="utf-8") as f:
+            for line in f:
+                dialog_ids.update(d["dialog_id"] for d in json.loads(line)["dialog"])
+        rows, roles = self._reminder_layout()
+        # Reminder 推不出时它那一半映射就是空的；失败已由 `_reminder_layout` 记过
+        reminder_ids = {r[roles["id"]] for r in rows} if roles else set()
+        self.voice_ids, stats, failures = voice.load(self.upstream, {
+            "Dialog": dialog_ids, "DungeonReminder": reminder_ids})
+        for key, value in stats.items():
+            self.stats[key] = value
+        self.failures.extend(failures)
+        with open(os.path.join(self.out_dir, "voices.json"), "w", encoding="utf-8") as f:
+            json.dump({t: sorted(ids) for t, ids in self.voice_ids.items()}, f)
+
+    def index_reminders(self):
+        """`ReminderExcelConfigData`：边玩边说的语音字幕（派蒙在路上的吐槽、比赛里队友的
+        对白、战斗喊话…），**不在任何 Talk 里**，但就在屏幕下方的字幕带上。
+
+        字段角色由 `_reminder_layout` 按形状认。一条链是一段对白：
+        链头 = 不被任何 next 指向的 id。
+        """
+        rows, roles = self._reminder_layout()
+        if not roles:
             # 照样写一份空的：不写的话 emit 会读到上一次跑剩下的 reminders.jsonl
             open(os.path.join(self.out_dir, "reminders.jsonl"), "w").close()
             return
-        self.stats["reminder_fields"] = {"content": infer.summarize_paths([content]),
-                                         "speaker": infer.summarize_paths([speaker])}
-        by_id = {r["id"]: r for r in rows if isinstance(r.get("id"), int)}
+        rid, next_key = roles["id"], roles["next"]
+        by_id = {r[rid]: r for r in rows}
 
         # 7.1.0 起这张表省略取默认值的字段（0、false、枚举首值 `Normal` 一概不写），整数也
         # 改写成浮点（`showTime: 3.0`）；7.0.0 及以前是写全的。整张表找不到一个显式默认值，
@@ -563,32 +662,32 @@ class Indexer:
             if not isinstance(v, (list, dict)))
         self.stats["reminder_omits_defaults"] = int(omits_default)
 
-        def field(r, key):
-            v = r.get(key)
+        def field(r, role):
+            v = r.get(roles[role])
             if not omits_default:
                 return v
             if v is None:
-                v = self.REMINDER_DEFAULTS[key]
+                v = self.REMINDER_DEFAULTS[role]
             return int(v) if isinstance(v, float) and v.is_integer() else v
 
         def voice(r):
             # Voice 的 DungeonReminder 映射是正证据；没命中再依 hasAudio（含默认值补全）。
             # 判不了 generic（泛用语音）：带 `soundEffect` 的只有 10 条，而且互不重复
-            v = field(r, "hasAudio")
-            return "voiced" if r["id"] in self.voice_ids["DungeonReminder"] or v is True else \
+            v = field(r, "has_audio")
+            return "voiced" if r[rid] in self.voice_ids["DungeonReminder"] or v is True else \
                 "unvoiced" if v is False else "unknown"
         for r in by_id.values():
             self.stats["reminder_voice_" + voice(r)] += 1
-            if r["id"] in self.voice_ids["DungeonReminder"] and field(r, "hasAudio") is not True:
+            if r[rid] in self.voice_ids["DungeonReminder"] and field(r, "has_audio") is not True:
                 self.stats["reminder_voice_mapping_overrides"] += 1
 
         def nxt(r):
             # `next` 指向自己（7.0.0 有 4 条）当链尾，不当环
-            n = r.get("nextReminderId")
-            return None if not n or n == r.get("id") else n
+            n = r.get(next_key)
+            return None if not n or n == r[rid] else n
 
         self.stats["reminder_self_next"] = sum(
-            1 for r in rows if r.get("nextReminderId") and r.get("nextReminderId") == r.get("id"))
+            1 for r in rows if r.get(next_key) and r.get(next_key) == r[rid])
         pointed = {nxt(r) for r in rows} - {None}
         self.stats["reminder_dangling_next"] = len(pointed - set(by_id))
         heads = sorted(set(by_id) - pointed)
@@ -604,10 +703,10 @@ class Indexer:
                 r = by_id[cur]
                 chain.append({
                     "reminder_id": cur,
-                    "speaker_hash": r.get(speaker["path"]) or None,
-                    "content_hash": r.get(content["path"]) or None,
+                    "speaker_hash": r.get(roles["speaker"]) or None,
+                    "content_hash": r.get(roles["content"]) or None,
                     "style": field(r, "style"),
-                    "show_time": field(r, "showTime"),
+                    "show_time": field(r, "show_time"),
                     "delay": field(r, "delay"),
                     "voice": voice(r),
                 })
@@ -687,7 +786,7 @@ class Indexer:
         配置表的是 `{source, id, hash}`（id 是那张表这一行的 id，字段名见 `readable.TABLES`）。文本在 emit 里解引用。
 
         失败都计非预期（不变量 2）：快照里缺了某个要产出的语种的 `Readable/<语种>/` 目录（sparse 规则是后加的，
-        老快照要带取数跑一次 snapshot 才有；漏的是非基准语种时，那个语种整列会是 null，看着像上游缺文本）、本地化表里一行指向 `Readable/` 的都没有、同一行同一语种给了两个不同的文件、
+        老快照要带取数跑一次 snapshot 才有；漏的是非基准语种时，那个语种整列会是 null，看着像上游缺文本）、本地化表推不出行 id、一行指向 `Readable/` 的都没有、同一行同一语种给了两个不同的文件、
         配置表缺失或推不出正文字段、id 不是整数或重复。"""
         items = self._readable_files()
         self.stats["readable_tables"] = {}
@@ -714,6 +813,11 @@ class Indexer:
         if self.lang in missing:
             return []
         rows = _load(os.path.join(self.upstream, source))
+        # 行 id 按形状认：7.3.0 起这张表的 `id` 成了混淆名
+        rid, why = infer.infer_row_id(rows)
+        if not rid:
+            self._readable_fail(source, why)
+            return []
         items, conflicts = [], 0
         for r in rows:
             files = {}
@@ -723,17 +827,12 @@ class Indexer:
                     conflicts += 1
             if not files:
                 continue
-            if not _is_int(r.get("id")):
-                self._readable_fail(source, "指向 Readable/ 的行没有整数 id", row=r)
-                continue
-            items.append({"source": readable.SOURCE_DIR, "id": r["id"], "files": dict(sorted(files.items()))})
+            items.append({"source": readable.SOURCE_DIR, "id": r[rid], "files": dict(sorted(files.items()))})
         if conflicts:
             self._readable_fail(source, "同一行同一语种给了两个不同的 Readable/ 文件", rows=conflicts)
         if not items:
             self._readable_fail(source, "一行指向 Readable/ 的都没有")
         items.sort(key=lambda it: it["id"])
-        if len({it["id"] for it in items}) != len(items):
-            self._readable_fail(source, "指向 Readable/ 的行 id 重复")
         self.stats["readable_localization_rows"] = len(rows)
         self.stats["readable_file_rows"] = len(items)
         # 各语种目录里没有本地化记录指向的文件：有正文却没有 id、也对不齐别的语种，不收，只计数
@@ -759,6 +858,8 @@ class Indexer:
             self._readable_fail(source, "阅读界面的配置表不在快照里")
             return []
         rows = _load(path)
+        if self._require_names(source, rows, [id_key]):
+            return []       # 不然每行记一条"行没有整数 id"，刷屏
         fields = infer.infer_text_paths(rows, self.textmap.get, min_hit=readable.TEXT_MIN_HIT, min_count=1)
         fields = [f for f in fields if "[]" not in f["path"] and "." not in f["path"] and f["path"] != id_key]
         text = max(fields, key=lambda f: f["median_len"], default=None)

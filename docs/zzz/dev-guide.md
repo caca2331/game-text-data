@@ -36,7 +36,7 @@ uv run gametext zzz release          # 语料发布（产出变了才 --bump --n
 
 只把 commit 写进输出不够，还得校验工作区确实等于那个 commit（取数原则「上游版本可追溯」）。Windows 文件系统大小写不敏感，3.2.0（`e223d18a17`）树里曾出现 **21 组**仅差大小写的同名文件（20 组内容不同），会导致落盘不确定、`git status` 脏、`git checkout` 切到别的 commit 需加 `-f`，且工作区偏离所记 commit（好在这 21 组都不在 Perform / Quest / Message 具名表里）。
 
-`core.snapshot.check_integrity` 会检测脏工作区与 sparse 检出范围内的大小写冲突，**只报不改**（进 `report.json` 的 `warnings` 与清单 `integrity_checked`）。当前快照 `350db42335` 全树仅剩 1 组同 blob 冲突且不在 sparse 检出范围，故 `integrity_checked` 为 `true`。
+`core.snapshot.check_integrity` 会检测脏工作区与 sparse 检出范围内的大小写冲突，**只报不改**（进 `report.json` 的 `warnings` 与清单 `integrity_checked`）。当前快照 `9989e32a43`（3.4.0）全树仅剩 1 组同 blob 冲突且不在 sparse 检出范围，故 `integrity_checked` 为 `true`。
 
 ---
 

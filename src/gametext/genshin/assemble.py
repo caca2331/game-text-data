@@ -11,6 +11,8 @@ import json
 import os
 from collections import Counter, defaultdict
 
+from . import infer
+
 
 def _load(path):
     with open(path, encoding="utf-8") as f:
@@ -50,6 +52,7 @@ class Assembler:
         self.upstream = upstream
         self.build = build
         self.stats = Counter()
+        self.failures = []
 
     def load_chapters(self) -> dict:
         """chapterId -> {title_hash, num_hash}，来自 BinOutput/CodexQuest。"""
@@ -70,6 +73,9 @@ class Assembler:
         self.stats["chapters"] = len(out)
         return out
 
+    # QuestExcelConfigData 里按明文名取的字段
+    STEP_META_NAMES = ("subId", "order", "failCondComb")
+
     def load_step_meta(self) -> dict:
         """subId -> 明文元数据，来自 QuestExcelConfigData。
 
@@ -77,10 +83,14 @@ class Assembler:
         stepDescTextMapHash / guideTipsTextMapHash 是死字段：17 814 条里只有 698
         条能查到文本。步骤正文由 index 阶段从 BinOutput/Quest 取，命中率 99.97%。
         """
-        path = os.path.join(
-            self.upstream, "ExcelBinOutput", "QuestExcelConfigData.json")
+        source = "ExcelBinOutput/QuestExcelConfigData.json"
+        rows = _load(os.path.join(self.upstream, source))
+        # 按名取的字段一旦被混淆，步骤的 order / fail_cond 会整列静默变 null：记非预期失败
+        for name in infer.missing_names(rows, self.STEP_META_NAMES):
+            self.failures.append(infer.Failure(
+                source, "assemble", "明文字段 %s 整张表都没有（多半被混淆了），按名取会静默得到空值" % name))
         meta = {}
-        for row in _load(path):
+        for row in rows:
             if row.get("subId") is None:
                 continue
             meta[row["subId"]] = {
@@ -106,6 +116,20 @@ class Assembler:
         out.sort(key=lambda s: (s["order"] is None, s["order"]))
         self.stats["steps"] += len(out)
         return out
+
+    def _flush_failures(self):
+        """失败写进 index 写的 build/unparsed.jsonl（不变量 2），并计数给报告。先去掉上一次
+        assemble 写的（stage 为 assemble），单独重跑 assemble 不会重复。"""
+        path = os.path.join(self.build, "unparsed.jsonl")
+        kept = []
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as f:
+                kept = [line for line in f if json.loads(line).get("stage") != "assemble"]
+        with open(path, "w", encoding="utf-8") as f:
+            f.writelines(kept)
+            for fail in self.failures:
+                f.write(json.dumps(fail.as_dict(), ensure_ascii=False) + "\n")
+        self.stats["failures_unexpected"] = sum(1 for f in self.failures if not f.expected)
 
     def run(self) -> str:
         idx = os.path.join(self.build, "index")
@@ -152,4 +176,5 @@ class Assembler:
                     "steps": self.merge_steps(q.get("steps") or [], step_meta),
                     "dialog": dialog,
                 }, ensure_ascii=False) + "\n")
+        self._flush_failures()
         return out_path

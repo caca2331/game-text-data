@@ -17,3 +17,6 @@ __pycache__/
 
 # 日志
 *.log
+
+# 维护者的私有补充：追踪但发布时剥离（全局 ignore 的 *.local.md 在这里放行）
+!/CLAUDE.local.md

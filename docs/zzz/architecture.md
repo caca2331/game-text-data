@@ -28,7 +28,7 @@
 
 1. **`PerformTemplateTb` 主键即长场景 id**（覆盖 81%）：顺带给出资源路径 `.../Perform/Data/<Kind>/<Group>/<name>_<id>.asset`，为 20 647 个场景标出 `Chat` / `Bubble` / `BubbleStory` / `GalGame` 与分组。
 2. **任务链方向按 id 序推断**：`QuestConfig` 两字段互为严格逆关系（5903/5903 双向对称），91.9% 的边前置字段指向更小 id，置信度记入 `report.json`。
-3. **扫桥表排除表自身主键**：`KnowledgeConfigTemplateTb` 主键与 Perform id 空间偶然重叠 60%（假桥）；联接 Perform 时还要求场景 id 至少 6 位（短号只在本类别内唯一）。
+3. **扫桥表排除表自身主键**：`KnowledgeConfigTemplateTb` 主键与 Perform id 空间偶然重叠 60%（假桥）；联接 Perform 时还要求场景 id 至少 6 位（短号只在本类别内唯一）；桥表两侧的字段都要像逐行引用，单个 id 占命中数 90% 以上的是常量撞上了 id 全集，不收、记进报告（3.4.0 `TrialBattleQuestTemplateTb` 的假桥）。
 
 ---
 

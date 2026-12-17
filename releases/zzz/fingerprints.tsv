@@ -1,3 +1,4 @@
 rev	upstream_version	upstream_commit	langs	fingerprint	released	note
 1	3.2.0	1277ebca4b8a7a6c3bcbaac6d5708dc9f4a55f23	en,ja,zh-Hans	sha256:dfdc61b6eab58d12ed46d41159e9f4d04f2071d76f7d8b1b529e500a2a61d818	2026-10-02	首次公开（含短名词表 terms_*）
 1	3.3.0	350db423359eb02d8d82a94c7a14f6351f90a823	en,ja,zh-Hans	sha256:bb4e1addc5956257b469052d63172c31be600a57f4b6676895eea6592531642f	2026-10-24	
+1	3.4.0	9989e32a43348f6d56f28f64a71b1eb9d0b0930a	en,ja,zh-Hans	sha256:dd90d2f1190f20701c02f8d25777e5c5f80556bd464ab241df8b29071ca2448d	2026-12-16	drift: 3.4.0 ArchiveFileQuest 新增 7 个任务、67 个主线 GalGame 场景引用，场景挂任务数 481→533；TrialBattleQuest 的常量假桥已否掉。英日缺译上升是上游 3.4.0 重排覆盖表丢了 EN 458 / JA 532 条 3.3.0 只在覆盖表里的译文

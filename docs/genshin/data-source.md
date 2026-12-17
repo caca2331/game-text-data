@@ -8,6 +8,7 @@
 > 再升到 7.1.0（`792978e5`）时上游改了序列化方式（见[陷阱清单](#陷阱清单)第 11 条），
 > 解析代码为此改过一次；7.0.0 上的产出因此只多补了 131 个说话人 id（旧代码的缺陷）。
 > 7.2.0（`d54f6f0d`）`Talk/Quest` 的大部分字段成了明文，解析代码没改，非预期失败仍为 0。
+> 7.3.0（`663f2f3e`）反过来，两张 Excel 表的明文字段成了混淆名（见[陷阱清单](#陷阱清单)第 13 条），这两处改成按形状认；`Talk/Quest` 结构没变。
 > 上游字段名逐版本变化，本文的具体字段名会过期，**结构性结论不会**。
 > 复现方式：`uv run gametext genshin all --no-fetch` 出全量数字；
 > `uv run python tools/genshin/p0_probe.py --limit 0` 出 `Talk/Quest` 单目录的结构诊断。
@@ -18,8 +19,8 @@
 | --- | --- |
 | 主站 | `https://gitlab.com/Dimbreath/animegamedata2`（分支 `main`） |
 | GitHub 镜像 | `https://github.com/DimbreathBot/AnimeGameData`（分支 `main`，sha 与主站一致） |
-| 当前快照 | `d54f6f0d423ded9d055bb740a3e5f3aa8f2667f1`（2026-11-04） |
-| 数据版本 | `CNRELWin7.2.0` |
+| 当前快照 | `663f2f3ea151be236d223b7fc3860df101edfac4`（2026-12-15） |
+| 数据版本 | `CNRELWin7.3.0` |
 | 已废弃的旧仓库 | `gitlab.com/Dimbreath/AnimeGameData`（分支 `master`），因**仓库体积超限**弃用，停在 6.6.0；其 README 只剩一行指向新仓库。GitHub 镜像的 `master` 分支是它的残留 |
 | 顶层目录 | `BinOutput/`、`ExcelBinOutput/`、`Readable/`、`Subtitle/`、`TextMap/` |
 
@@ -106,12 +107,14 @@ cd upstream && git sparse-checkout set ExcelBinOutput TextMap BinOutput/Talk Bin
 
 ### `ReminderExcelConfigData.json`（18 332 条）—— 边玩边说的语音字幕
 
-不在 Talk 里的对白：派蒙在路上的吐槽、比赛里队友喊话、战斗喊话。明文字段 `id` /
+不在 Talk 里的对白：派蒙在路上的吐槽、比赛里队友喊话、战斗喊话。字段按角色说：`id` /
 `nextReminderId`（串成链）/ `showTime` / `delay` / `hasAudio`（7.0.0：`true` 4284、`false` 14 048，没有缺字段的；
 7.1.0 起这张表省略默认值，`false`、`delay: 0`、`style: Normal` 都不再出现，`showTime` 也写成 `3.0` 这样的浮点，
 index 按整张表判断后补回默认值，见[陷阱清单](#陷阱清单)第 11 条）/
-`soundEffect`（语音资源名，只有 10 条非空、互不重复——看不出泛用语音）/ `style`；说话人与正文是两个
-混淆的整数 hash 字段（另各有一个同值的字符串副本，走 `walk_ints` 时不计）。7.0.0 实测：
+`soundEffect`（语音资源名，只有 10 条非空、互不重复——看不出泛用语音）/ `style` / 说话人与正文两个整数 hash。
+**哪些字段有明文名逐版本在变**：7.0.0 说话人与正文是混淆名（另各有一个同值的字符串副本，走 `walk_ints` 时不计），
+其余是明文；7.1.0 起说话人与正文成了明文 `speakerTextMapHash` / `contentTextMapHash`；7.3.0 起其余字段除 `hasAudio`
+外全成了混淆名。index 按值的形状认全部字段（判据见 `Indexer._reminder_layout`）。7.0.0 实测：
 
 | 项 | 值 |
 | --- | --- |
@@ -297,7 +300,8 @@ Items（要求有 wem）与 Lut 的 `Dialog` 参数并集，按 `dialog_id` 连�
 
 **各语种的对齐靠 `LocalizationExcelConfigData`**（2247 行）：一行给出这个资源在每个语种的路径，如
 `ART/UI/Readable/CHS/Book100`、`ART/UI/Readable/EN/Book100_EN`。列名有的是明文（`enPath`、`jpPath`），中文那列是
-混淆串（还有两列，取值相同），所以**按路径本身认语种**（`…/Readable/<语种>/<名>`），不认列名。这张表里 1921 行指向
+混淆串（还有两列，取值相同），所以**按路径本身认语种**（`…/Readable/<语种>/<名>`），不认列名。行 id 到 7.2.0 是明文
+`id`，7.3.0 起也是混淆名，按形状认（每行都有、两两不同的那个整数字段）。这张表里 1921 行指向
 `Readable/`，其余是 Logo 图片与 `Subtitle/` 的字幕文件。上游的两处缺口：
 
 - 8 行指向的文件不存在（`Book338`–`342`、`Book1112`、`Book1180`、`Book1181`，三个语种都缺）；
@@ -368,3 +372,10 @@ Gadget 1394、Coop 473、Blossom 246、Storyboard 209、NpcOther 109、Cutscene 
 12. **`BinOutput/Voice` 的 `Lut` 外层 key 是 voiceId，不是 dialog_id。** Talk 里的整数与 Lut key 有 63 次数值相等（7.1.0），都是碰撞：
     配音映射要走触发参数字段（`Dialog` / `DungeonReminder`），见 [Voice 一节](#voice对话与语音事件的映射)。
     触发与参数的字段名都有明文、大小写变体与多套混淆名，参数不能只认 `gameTriggerArgs`。
+13. **`ExcelBinOutput` 的明文字段名也会变成混淆名。** 7.3.0 里 `ReminderExcelConfigData` 的 `id` / `nextReminderId` /
+    `showTime` / `delay` / `style` 和 `LocalizationExcelConfigData` 的 `id` 都成了混淆名（两表的 `id` 是同一个混淆名
+    `LAJGDDBHHPP`），别的表的 `id` 仍是明文。按名取的代码会在 index 直接崩（`KeyError: 'id'`），这两处已改成按形状认。
+    其余 Excel 表（`MainQuest`、`Quest`、阅读配置表）仍按明文名取；按名取的字段整张表一行都没有时记非预期失败
+    （`excel_field`，`Quest` 的在 assemble 阶段记），流水线会红，不会静默得到空值。真变了就照这两处的办法改成按形状认。
+    行 id 不能只凭"每行都有、两两不同"认：`MainQuest` 有一个混淆字段、`Quest` 的 `failParent`、`AlchemySimLetter`
+    的两个混淆字段也满足，要另找旁证（比如 `BinOutput/Quest` 引用的主任务 id）。

@@ -9,93 +9,93 @@
  "gaps": {
   "CHS": {
    "desc_absent_upstream": 683,
-   "desc_lookups": 4543,
+   "desc_lookups": 4572,
    "desc_unresolved": 683,
    "dialog_absent_upstream": 135,
-   "dialog_lookups": 358593,
-   "dialog_no_hash": 1528,
+   "dialog_lookups": 364414,
+   "dialog_no_hash": 1536,
    "dialog_unresolved": 135,
    "meta_lookups": 268,
-   "meta_no_hash": 8818,
+   "meta_no_hash": 8876,
    "pronoun_lookups": 78,
    "reminder_absent_upstream": 73,
-   "reminder_lookups": 19433,
+   "reminder_lookups": 19752,
    "reminder_unresolved": 73,
-   "step_lookups": 30126,
-   "step_no_hash": 4123,
+   "step_lookups": 30427,
+   "step_no_hash": 4126,
    "title_absent_upstream": 135,
-   "title_lookups": 4543,
+   "title_lookups": 4572,
    "title_unresolved": 135
   },
   "EN": {
    "desc_absent_upstream": 683,
-   "desc_alt_lookups": 1259,
-   "desc_alt_unresolved": 1259,
-   "desc_alt_untranslated": 1259,
-   "desc_lookups": 4543,
-   "desc_unresolved": 1942,
-   "desc_untranslated": 1259,
+   "desc_alt_lookups": 1263,
+   "desc_alt_unresolved": 1263,
+   "desc_alt_untranslated": 1263,
+   "desc_lookups": 4572,
+   "desc_unresolved": 1946,
+   "desc_untranslated": 1263,
    "dialog_absent_upstream": 135,
-   "dialog_lookups": 358593,
-   "dialog_no_hash": 1528,
-   "dialog_unresolved": 2881,
-   "dialog_untranslated": 2746,
+   "dialog_lookups": 364414,
+   "dialog_no_hash": 1536,
+   "dialog_unresolved": 2899,
+   "dialog_untranslated": 2764,
    "meta_lookups": 268,
-   "meta_no_hash": 8818,
+   "meta_no_hash": 8876,
    "pronoun_lookups": 78,
    "readables_missing": 70,
    "readables_missing_textmap_missing": 62,
    "reminder_absent_upstream": 73,
-   "reminder_lookups": 19433,
+   "reminder_lookups": 19752,
    "reminder_unresolved": 2461,
    "reminder_untranslated": 2388,
-   "step_lookups": 30126,
-   "step_no_hash": 4123,
-   "step_unresolved": 8494,
-   "step_untranslated": 8494,
-   "terms_missing": 1130,
+   "step_lookups": 30427,
+   "step_no_hash": 4126,
+   "step_unresolved": 8561,
+   "step_untranslated": 8561,
+   "terms_missing": 1150,
    "title_absent_upstream": 135,
-   "title_alt_lookups": 1747,
-   "title_alt_unresolved": 1747,
-   "title_alt_untranslated": 1747,
-   "title_lookups": 4543,
-   "title_unresolved": 1882,
-   "title_untranslated": 1747
+   "title_alt_lookups": 1751,
+   "title_alt_unresolved": 1751,
+   "title_alt_untranslated": 1751,
+   "title_lookups": 4572,
+   "title_unresolved": 1886,
+   "title_untranslated": 1751
   },
   "JP": {
    "desc_absent_upstream": 683,
-   "desc_alt_lookups": 1259,
-   "desc_alt_unresolved": 1259,
-   "desc_alt_untranslated": 1259,
-   "desc_lookups": 4543,
-   "desc_unresolved": 1942,
-   "desc_untranslated": 1259,
+   "desc_alt_lookups": 1263,
+   "desc_alt_unresolved": 1263,
+   "desc_alt_untranslated": 1263,
+   "desc_lookups": 4572,
+   "desc_unresolved": 1946,
+   "desc_untranslated": 1263,
    "dialog_absent_upstream": 135,
-   "dialog_lookups": 358593,
-   "dialog_no_hash": 1528,
-   "dialog_unresolved": 2897,
-   "dialog_untranslated": 2762,
+   "dialog_lookups": 364414,
+   "dialog_no_hash": 1536,
+   "dialog_unresolved": 2915,
+   "dialog_untranslated": 2780,
    "meta_lookups": 268,
-   "meta_no_hash": 8818,
+   "meta_no_hash": 8876,
    "pronoun_lookups": 78,
    "readables_missing": 70,
    "readables_missing_textmap_missing": 62,
    "reminder_absent_upstream": 73,
-   "reminder_lookups": 19433,
+   "reminder_lookups": 19752,
    "reminder_unresolved": 2454,
    "reminder_untranslated": 2381,
-   "step_lookups": 30126,
-   "step_no_hash": 4123,
-   "step_unresolved": 8557,
-   "step_untranslated": 8557,
-   "terms_missing": 1140,
+   "step_lookups": 30427,
+   "step_no_hash": 4126,
+   "step_unresolved": 8624,
+   "step_untranslated": 8624,
+   "terms_missing": 1160,
    "title_absent_upstream": 135,
-   "title_alt_lookups": 1746,
-   "title_alt_unresolved": 1746,
-   "title_alt_untranslated": 1746,
-   "title_lookups": 4543,
-   "title_unresolved": 1881,
-   "title_untranslated": 1746
+   "title_alt_lookups": 1750,
+   "title_alt_unresolved": 1750,
+   "title_alt_untranslated": 1750,
+   "title_lookups": 4572,
+   "title_unresolved": 1885,
+   "title_untranslated": 1750
   }
  },
  "tables": {
@@ -129,232 +129,232 @@
    "CHS": {
     "enum_share": {
      "dialog[].attribution": {
-      "explicit": 0.904477,
-      "inferred": 0.095523
+      "explicit": 0.904298,
+      "inferred": 0.095702
      },
      "dialog[].role.type": {
-      "TALK_ROLE_BLACK_SCREEN": 0.005823,
-      "TALK_ROLE_CONSEQUENT_BLACK_SCREEN": 1.7e-05,
-      "TALK_ROLE_CONSEQUENT_NEED_CLICK_BLACK_SCREEN": 0.00028,
-      "TALK_ROLE_GADGET": 0.000544,
-      "TALK_ROLE_MATE_AVATAR": 0.000691,
-      "TALK_ROLE_NEED_CLICK_BLACK_SCREEN": 0.002391,
-      "TALK_ROLE_NONE": 0.002899,
-      "TALK_ROLE_NPC": 0.840504,
-      "TALK_ROLE_PLAYER": 0.146851
+      "TALK_ROLE_BLACK_SCREEN": 0.005834,
+      "TALK_ROLE_CONSEQUENT_BLACK_SCREEN": 1.6e-05,
+      "TALK_ROLE_CONSEQUENT_NEED_CLICK_BLACK_SCREEN": 0.000276,
+      "TALK_ROLE_GADGET": 0.000536,
+      "TALK_ROLE_MATE_AVATAR": 0.000874,
+      "TALK_ROLE_NEED_CLICK_BLACK_SCREEN": 0.002369,
+      "TALK_ROLE_NONE": 0.002891,
+      "TALK_ROLE_NPC": 0.84056,
+      "TALK_ROLE_PLAYER": 0.146643
      },
      "dialog[].voice": {
-      "unknown": 0.540349,
-      "voiced": 0.459651
+      "unknown": 0.535264,
+      "voiced": 0.464736
      },
      "steps[].fail_cond": {
-      "QUEST_HIDDEN": 0.190458
+      "QUEST_HIDDEN": 0.188782
      },
      "tag": {
-      "MAINQUEST_TAG_ACTIVITY": 0.040282,
-      "MAINQUEST_TAG_ANECDOTE": 0.003082,
-      "MAINQUEST_TAG_FLOWERLAND": 0.005723,
-      "MAINQUEST_TAG_GUIDE": 0.087167,
-      "MAINQUEST_TAG_NATLAN_TRIBAL": 0.007484,
-      "MAINQUEST_TAG_RANK_ZERO_WQ": 0.050847,
-      "MAINQUEST_TAG_REPUTATION": 0.01937,
-      "MAINQUEST_TAG_RESIDENT_ACTIVITY": 0.002201,
-      "MAINQUEST_TAG_SNEZ_QUEEN": 0.002862,
-      "MAINQUEST_TAG_THESPIA": 0.005723
+      "MAINQUEST_TAG_ACTIVITY": 0.040245,
+      "MAINQUEST_TAG_ANECDOTE": 0.003062,
+      "MAINQUEST_TAG_FLOWERLAND": 0.005687,
+      "MAINQUEST_TAG_GUIDE": 0.08727,
+      "MAINQUEST_TAG_NATLAN_TRIBAL": 0.007437,
+      "MAINQUEST_TAG_RANK_ZERO_WQ": 0.050525,
+      "MAINQUEST_TAG_REPUTATION": 0.019248,
+      "MAINQUEST_TAG_RESIDENT_ACTIVITY": 0.002187,
+      "MAINQUEST_TAG_SNEZ_QUEEN": 0.004156,
+      "MAINQUEST_TAG_THESPIA": 0.005687
      }
     },
     "items": {
-     "dialog": 360121,
-     "dialog[].next": 340380,
-     "steps": 34249
+     "dialog": 365950,
+     "dialog[].next": 345939,
+     "steps": 34553
     },
     "null_rate": {
-     "chapter_id": 0.72199,
-     "chapter_num": 0.970504,
-     "chapter_title": 0.970504,
-     "description": 0.150341,
+     "chapter_id": 0.720691,
+     "chapter_num": 0.970691,
+     "chapter_title": 0.970691,
+     "description": 0.149388,
      "dialog[].role": 0.0,
-     "dialog[].speaker": 0.942069,
-     "dialog[].text": 0.004618,
-     "name": 0.029716,
-     "series": 0.768875,
-     "steps[].desc": 0.120383,
-     "steps[].fail_cond": 0.809542,
-     "steps[].order": 0.479926,
-     "tag": 0.775259,
+     "dialog[].speaker": 0.942435,
+     "dialog[].text": 0.004566,
+     "name": 0.029528,
+     "series": 0.766623,
+     "steps[].desc": 0.119411,
+     "steps[].fail_cond": 0.811218,
+     "steps[].order": 0.484502,
+     "tag": 0.774497,
      "upstream.version": 0.0
     },
-    "rows": 4543
+    "rows": 4572
    },
    "EN": {
     "enum_share": {
      "dialog[].attribution": {
-      "explicit": 0.904477,
-      "inferred": 0.095523
+      "explicit": 0.904298,
+      "inferred": 0.095702
      },
      "dialog[].role.type": {
-      "TALK_ROLE_BLACK_SCREEN": 0.005823,
-      "TALK_ROLE_CONSEQUENT_BLACK_SCREEN": 1.7e-05,
-      "TALK_ROLE_CONSEQUENT_NEED_CLICK_BLACK_SCREEN": 0.00028,
-      "TALK_ROLE_GADGET": 0.000544,
-      "TALK_ROLE_MATE_AVATAR": 0.000691,
-      "TALK_ROLE_NEED_CLICK_BLACK_SCREEN": 0.002391,
-      "TALK_ROLE_NONE": 0.002899,
-      "TALK_ROLE_NPC": 0.840504,
-      "TALK_ROLE_PLAYER": 0.146851
+      "TALK_ROLE_BLACK_SCREEN": 0.005834,
+      "TALK_ROLE_CONSEQUENT_BLACK_SCREEN": 1.6e-05,
+      "TALK_ROLE_CONSEQUENT_NEED_CLICK_BLACK_SCREEN": 0.000276,
+      "TALK_ROLE_GADGET": 0.000536,
+      "TALK_ROLE_MATE_AVATAR": 0.000874,
+      "TALK_ROLE_NEED_CLICK_BLACK_SCREEN": 0.002369,
+      "TALK_ROLE_NONE": 0.002891,
+      "TALK_ROLE_NPC": 0.84056,
+      "TALK_ROLE_PLAYER": 0.146643
      },
      "dialog[].voice": {
-      "unknown": 0.540349,
-      "voiced": 0.459651
+      "unknown": 0.535264,
+      "voiced": 0.464736
      },
      "steps[].fail_cond": {
-      "QUEST_HIDDEN": 0.190458
+      "QUEST_HIDDEN": 0.188782
      },
      "tag": {
-      "MAINQUEST_TAG_ACTIVITY": 0.040282,
-      "MAINQUEST_TAG_ANECDOTE": 0.003082,
-      "MAINQUEST_TAG_FLOWERLAND": 0.005723,
-      "MAINQUEST_TAG_GUIDE": 0.087167,
-      "MAINQUEST_TAG_NATLAN_TRIBAL": 0.007484,
-      "MAINQUEST_TAG_RANK_ZERO_WQ": 0.050847,
-      "MAINQUEST_TAG_REPUTATION": 0.01937,
-      "MAINQUEST_TAG_RESIDENT_ACTIVITY": 0.002201,
-      "MAINQUEST_TAG_SNEZ_QUEEN": 0.002862,
-      "MAINQUEST_TAG_THESPIA": 0.005723
+      "MAINQUEST_TAG_ACTIVITY": 0.040245,
+      "MAINQUEST_TAG_ANECDOTE": 0.003062,
+      "MAINQUEST_TAG_FLOWERLAND": 0.005687,
+      "MAINQUEST_TAG_GUIDE": 0.08727,
+      "MAINQUEST_TAG_NATLAN_TRIBAL": 0.007437,
+      "MAINQUEST_TAG_RANK_ZERO_WQ": 0.050525,
+      "MAINQUEST_TAG_REPUTATION": 0.019248,
+      "MAINQUEST_TAG_RESIDENT_ACTIVITY": 0.002187,
+      "MAINQUEST_TAG_SNEZ_QUEEN": 0.004156,
+      "MAINQUEST_TAG_THESPIA": 0.005687
      }
     },
     "items": {
-     "dialog": 360121,
-     "dialog[].next": 340380,
-     "steps": 34249
+     "dialog": 365950,
+     "dialog[].next": 345939,
+     "steps": 34553
     },
     "null_rate": {
-     "chapter_id": 0.72199,
-     "chapter_num": 0.970504,
-     "chapter_title": 0.970504,
-     "description": 0.427471,
+     "chapter_id": 0.720691,
+     "chapter_num": 0.970691,
+     "chapter_title": 0.970691,
+     "description": 0.425634,
      "dialog[].role": 0.0,
-     "dialog[].speaker": 0.942353,
-     "dialog[].text": 0.012243,
-     "name": 0.414264,
-     "series": 0.768875,
-     "steps[].desc": 0.36839,
-     "steps[].fail_cond": 0.809542,
-     "steps[].order": 0.479926,
-     "tag": 0.775259,
+     "dialog[].speaker": 0.942713,
+     "dialog[].text": 0.012119,
+     "name": 0.412511,
+     "series": 0.766623,
+     "steps[].desc": 0.367175,
+     "steps[].fail_cond": 0.811218,
+     "steps[].order": 0.484502,
+     "tag": 0.774497,
      "upstream.version": 0.0
     },
-    "rows": 4543
+    "rows": 4572
    },
    "JP": {
     "enum_share": {
      "dialog[].attribution": {
-      "explicit": 0.904477,
-      "inferred": 0.095523
+      "explicit": 0.904298,
+      "inferred": 0.095702
      },
      "dialog[].role.type": {
-      "TALK_ROLE_BLACK_SCREEN": 0.005823,
-      "TALK_ROLE_CONSEQUENT_BLACK_SCREEN": 1.7e-05,
-      "TALK_ROLE_CONSEQUENT_NEED_CLICK_BLACK_SCREEN": 0.00028,
-      "TALK_ROLE_GADGET": 0.000544,
-      "TALK_ROLE_MATE_AVATAR": 0.000691,
-      "TALK_ROLE_NEED_CLICK_BLACK_SCREEN": 0.002391,
-      "TALK_ROLE_NONE": 0.002899,
-      "TALK_ROLE_NPC": 0.840504,
-      "TALK_ROLE_PLAYER": 0.146851
+      "TALK_ROLE_BLACK_SCREEN": 0.005834,
+      "TALK_ROLE_CONSEQUENT_BLACK_SCREEN": 1.6e-05,
+      "TALK_ROLE_CONSEQUENT_NEED_CLICK_BLACK_SCREEN": 0.000276,
+      "TALK_ROLE_GADGET": 0.000536,
+      "TALK_ROLE_MATE_AVATAR": 0.000874,
+      "TALK_ROLE_NEED_CLICK_BLACK_SCREEN": 0.002369,
+      "TALK_ROLE_NONE": 0.002891,
+      "TALK_ROLE_NPC": 0.84056,
+      "TALK_ROLE_PLAYER": 0.146643
      },
      "dialog[].voice": {
-      "unknown": 0.540349,
-      "voiced": 0.459651
+      "unknown": 0.535264,
+      "voiced": 0.464736
      },
      "steps[].fail_cond": {
-      "QUEST_HIDDEN": 0.190458
+      "QUEST_HIDDEN": 0.188782
      },
      "tag": {
-      "MAINQUEST_TAG_ACTIVITY": 0.040282,
-      "MAINQUEST_TAG_ANECDOTE": 0.003082,
-      "MAINQUEST_TAG_FLOWERLAND": 0.005723,
-      "MAINQUEST_TAG_GUIDE": 0.087167,
-      "MAINQUEST_TAG_NATLAN_TRIBAL": 0.007484,
-      "MAINQUEST_TAG_RANK_ZERO_WQ": 0.050847,
-      "MAINQUEST_TAG_REPUTATION": 0.01937,
-      "MAINQUEST_TAG_RESIDENT_ACTIVITY": 0.002201,
-      "MAINQUEST_TAG_SNEZ_QUEEN": 0.002862,
-      "MAINQUEST_TAG_THESPIA": 0.005723
+      "MAINQUEST_TAG_ACTIVITY": 0.040245,
+      "MAINQUEST_TAG_ANECDOTE": 0.003062,
+      "MAINQUEST_TAG_FLOWERLAND": 0.005687,
+      "MAINQUEST_TAG_GUIDE": 0.08727,
+      "MAINQUEST_TAG_NATLAN_TRIBAL": 0.007437,
+      "MAINQUEST_TAG_RANK_ZERO_WQ": 0.050525,
+      "MAINQUEST_TAG_REPUTATION": 0.019248,
+      "MAINQUEST_TAG_RESIDENT_ACTIVITY": 0.002187,
+      "MAINQUEST_TAG_SNEZ_QUEEN": 0.004156,
+      "MAINQUEST_TAG_THESPIA": 0.005687
      }
     },
     "items": {
-     "dialog": 360121,
-     "dialog[].next": 340380,
-     "steps": 34249
+     "dialog": 365950,
+     "dialog[].next": 345939,
+     "steps": 34553
     },
     "null_rate": {
-     "chapter_id": 0.72199,
-     "chapter_num": 0.970504,
-     "chapter_title": 0.970504,
-     "description": 0.427471,
+     "chapter_id": 0.720691,
+     "chapter_num": 0.970691,
+     "chapter_title": 0.970691,
+     "description": 0.425634,
      "dialog[].role": 0.0,
-     "dialog[].speaker": 0.94235,
-     "dialog[].text": 0.012288,
-     "name": 0.414044,
-     "series": 0.768875,
-     "steps[].desc": 0.37023,
-     "steps[].fail_cond": 0.809542,
-     "steps[].order": 0.479926,
-     "tag": 0.775259,
+     "dialog[].speaker": 0.942711,
+     "dialog[].text": 0.012163,
+     "name": 0.412292,
+     "series": 0.766623,
+     "steps[].desc": 0.368998,
+     "steps[].fail_cond": 0.811218,
+     "steps[].order": 0.484502,
+     "tag": 0.774497,
      "upstream.version": 0.0
     },
-    "rows": 4543
+    "rows": 4572
    }
   },
   "readables": {
    "CHS": {
     "enum_share": {
      "source": {
-      "AlchemySimLetterExcelConfigData": 0.000886,
-      "FetterStoryExcelConfigData": 0.146064,
-      "MailExcelConfigData": 0.04918,
-      "Readable/": 0.281347,
-      "TutorialDetailExcelConfigData": 0.522523
+      "AlchemySimLetterExcelConfigData": 0.000873,
+      "FetterStoryExcelConfigData": 0.146246,
+      "MailExcelConfigData": 0.050204,
+      "Readable/": 0.280413,
+      "TutorialDetailExcelConfigData": 0.522264
      }
     },
     "items": {},
     "null_rate": {
      "text": 0.0
     },
-    "rows": 6771
+    "rows": 6872
    },
    "EN": {
     "enum_share": {
      "source": {
-      "AlchemySimLetterExcelConfigData": 0.000886,
-      "FetterStoryExcelConfigData": 0.146064,
-      "MailExcelConfigData": 0.04918,
-      "Readable/": 0.281347,
-      "TutorialDetailExcelConfigData": 0.522523
+      "AlchemySimLetterExcelConfigData": 0.000873,
+      "FetterStoryExcelConfigData": 0.146246,
+      "MailExcelConfigData": 0.050204,
+      "Readable/": 0.280413,
+      "TutorialDetailExcelConfigData": 0.522264
      }
     },
     "items": {},
     "null_rate": {
-     "text": 0.010338
+     "text": 0.010186
     },
-    "rows": 6771
+    "rows": 6872
    },
    "JP": {
     "enum_share": {
      "source": {
-      "AlchemySimLetterExcelConfigData": 0.000886,
-      "FetterStoryExcelConfigData": 0.146064,
-      "MailExcelConfigData": 0.04918,
-      "Readable/": 0.281347,
-      "TutorialDetailExcelConfigData": 0.522523
+      "AlchemySimLetterExcelConfigData": 0.000873,
+      "FetterStoryExcelConfigData": 0.146246,
+      "MailExcelConfigData": 0.050204,
+      "Readable/": 0.280413,
+      "TutorialDetailExcelConfigData": 0.522264
      }
     },
     "items": {},
     "null_rate": {
-     "text": 0.010338
+     "text": 0.010186
     },
-    "rows": 6771
+    "rows": 6872
    }
   },
   "reminders": {
@@ -364,78 +364,81 @@
       "True": 1.0
      },
      "lines[].style": {
-      "AbyssVsLunarisOnBottom": 0.000257,
-      "AbyssVsLunarisOnTop": 0.001389,
-      "AbyssWarReminder": 0.002521,
-      "AbyssWhisper": 0.000463,
-      "Banner": 0.0917,
-      "BottomLine": 0.001853,
-      "ClueDecryptionChat": 0.001338,
+      "AbyssVsLunarisOnBottom": 0.000253,
+      "AbyssVsLunarisOnTop": 0.001367,
+      "AbyssWarReminder": 0.002481,
+      "AbyssWhisper": 0.000456,
+      "Banner": 0.091788,
+      "BeastTideShootReminder": 0.000456,
+      "BottomLine": 0.001823,
+      "ClueDecryptionChat": 0.001316,
       "ClueDecryptionLocationConfirm": 5.1e-05,
       "ClueDecryptionLocationDiscuss": 5.1e-05,
       "ClueDecryptionLocationWrong": 5.1e-05,
-      "CombatChat": 0.043689,
-      "CombatChatWithName": 0.005455,
-      "CommonSpecialReminderNormal": 0.000154,
+      "CombatChat": 0.045362,
+      "CombatChatWithName": 0.005367,
+      "CombatChatWithNameV2": 0.000608,
+      "CommonSpecialReminderNormal": 0.000152,
       "CommonSpecialReminderWarning": 5.1e-05,
-      "CryoDragonReminder": 0.000978,
-      "DialogueWithPortrait": 0.015849,
-      "DrillBattleReminder": 0.001544,
-      "EscoffierCookingChat": 0.000463,
-      "EventPromptDown": 0.003808,
-      "HerculesBattle": 0.000463,
-      "InLevelTowerOfHanoiReminder": 0.000309,
-      "InfoTextDialog": 0.001081,
-      "InstituteHomeInfo": 0.000875,
-      "InstituteHomeWarning": 0.000566,
-      "InteractionPromptUI": 0.001132,
-      "MarionetteTeaTimeReminder": 0.000103,
-      "MoonInfoReminder": 0.028817,
+      "CryoDragonReminder": 0.000962,
+      "DialogueWithPortrait": 0.015593,
+      "DrillBattleReminder": 0.001519,
+      "EscoffierCookingChat": 0.000456,
+      "EventPromptDown": 0.003746,
+      "HerculesBattle": 0.000456,
+      "InLevelTowerOfHanoiReminder": 0.000304,
+      "InfoTextDialog": 0.001063,
+      "InstituteHomeInfo": 0.000861,
+      "InstituteHomeWarning": 0.000557,
+      "InteractionPromptUI": 0.001114,
+      "MarionetteTeaTimeReminder": 0.000101,
+      "MetatronReminder": 0.000405,
+      "MoonInfoReminder": 0.028503,
       "NarrationChat": 5.1e-05,
-      "NoText": 0.001235,
-      "Normal": 0.745073,
+      "NoText": 0.001215,
+      "Normal": 0.743418,
       "PenumbraInfo": 5.1e-05,
-      "PenumbraMiniStory": 0.000412,
-      "PenumbraStory": 0.004889,
+      "PenumbraMiniStory": 0.000405,
+      "PenumbraStory": 0.00481,
       "PenumbraTarget": 5.1e-05,
-      "RankedMatchFeverReminder": 0.000103,
+      "RankedMatchFeverReminder": 0.000101,
       "RankedMatchLevelChallengeBanner": 5.1e-05,
       "RedBanner": 5.1e-05,
-      "RobotAbyssalNarrate": 0.000257,
-      "RobotAbyssalNarrateBroken": 0.000257,
+      "RobotAbyssalNarrate": 0.000253,
+      "RobotAbyssalNarrateBroken": 0.000253,
       "RobotAbyssalWarning": 5.1e-05,
-      "RoleCombatBanner": 0.002007,
+      "RoleCombatBanner": 0.001974,
       "SneakLEReminder": 5.1e-05,
-      "SpecialFocusAttackReminder": 0.000257,
-      "SpecialReminderOnBottom": 0.002367,
-      "SpecialReminderOnTop": 0.008491,
-      "SpecialReminderV2OnBottom": 0.00036,
-      "SpecialReminderV2OnTop": 0.000772,
-      "TpsGlassesChat": 0.009571,
-      "TradeShowBonus": 0.000875,
-      "VarkaReminder": 0.000515,
-      "VarkaReminderBottom": 0.00072,
+      "SpecialFocusAttackReminder": 0.000253,
+      "SpecialReminderOnBottom": 0.002329,
+      "SpecialReminderOnTop": 0.008354,
+      "SpecialReminderV2OnBottom": 0.000354,
+      "SpecialReminderV2OnTop": 0.000759,
+      "TpsGlassesChat": 0.009417,
+      "TradeShowBonus": 0.000861,
+      "VarkaReminder": 0.000506,
+      "VarkaReminderBottom": 0.000709,
       "VarkaReminderLocked": 5.1e-05,
-      "VaultDungeonRadio": 0.000463,
-      "WeaponQuestSnezhnayaTop": 0.00036,
-      "WhiteMessage": 0.013173,
-      "WitchNicoleReminder": 0.000875,
-      "WxycReminder": 0.001544
+      "VaultDungeonRadio": 0.000456,
+      "WeaponQuestSnezhnayaTop": 0.000354,
+      "WhiteMessage": 0.013163,
+      "WitchNicoleReminder": 0.000861,
+      "WxycReminder": 0.001519
      },
      "lines[].voice": {
-      "unvoiced": 0.752226,
-      "voiced": 0.247774
+      "unvoiced": 0.74352,
+      "voiced": 0.25648
      }
     },
     "items": {
-     "lines": 19433
+     "lines": 19752
     },
     "null_rate": {
-     "lines[].speaker": 0.164668,
-     "lines[].text": 0.003756,
+     "lines[].speaker": 0.163933,
+     "lines[].text": 0.003696,
      "upstream.version": 0.0
     },
-    "rows": 13331
+    "rows": 13596
    },
    "EN": {
     "enum_share": {
@@ -443,78 +446,81 @@
       "True": 1.0
      },
      "lines[].style": {
-      "AbyssVsLunarisOnBottom": 0.000257,
-      "AbyssVsLunarisOnTop": 0.001389,
-      "AbyssWarReminder": 0.002521,
-      "AbyssWhisper": 0.000463,
-      "Banner": 0.0917,
-      "BottomLine": 0.001853,
-      "ClueDecryptionChat": 0.001338,
+      "AbyssVsLunarisOnBottom": 0.000253,
+      "AbyssVsLunarisOnTop": 0.001367,
+      "AbyssWarReminder": 0.002481,
+      "AbyssWhisper": 0.000456,
+      "Banner": 0.091788,
+      "BeastTideShootReminder": 0.000456,
+      "BottomLine": 0.001823,
+      "ClueDecryptionChat": 0.001316,
       "ClueDecryptionLocationConfirm": 5.1e-05,
       "ClueDecryptionLocationDiscuss": 5.1e-05,
       "ClueDecryptionLocationWrong": 5.1e-05,
-      "CombatChat": 0.043689,
-      "CombatChatWithName": 0.005455,
-      "CommonSpecialReminderNormal": 0.000154,
+      "CombatChat": 0.045362,
+      "CombatChatWithName": 0.005367,
+      "CombatChatWithNameV2": 0.000608,
+      "CommonSpecialReminderNormal": 0.000152,
       "CommonSpecialReminderWarning": 5.1e-05,
-      "CryoDragonReminder": 0.000978,
-      "DialogueWithPortrait": 0.015849,
-      "DrillBattleReminder": 0.001544,
-      "EscoffierCookingChat": 0.000463,
-      "EventPromptDown": 0.003808,
-      "HerculesBattle": 0.000463,
-      "InLevelTowerOfHanoiReminder": 0.000309,
-      "InfoTextDialog": 0.001081,
-      "InstituteHomeInfo": 0.000875,
-      "InstituteHomeWarning": 0.000566,
-      "InteractionPromptUI": 0.001132,
-      "MarionetteTeaTimeReminder": 0.000103,
-      "MoonInfoReminder": 0.028817,
+      "CryoDragonReminder": 0.000962,
+      "DialogueWithPortrait": 0.015593,
+      "DrillBattleReminder": 0.001519,
+      "EscoffierCookingChat": 0.000456,
+      "EventPromptDown": 0.003746,
+      "HerculesBattle": 0.000456,
+      "InLevelTowerOfHanoiReminder": 0.000304,
+      "InfoTextDialog": 0.001063,
+      "InstituteHomeInfo": 0.000861,
+      "InstituteHomeWarning": 0.000557,
+      "InteractionPromptUI": 0.001114,
+      "MarionetteTeaTimeReminder": 0.000101,
+      "MetatronReminder": 0.000405,
+      "MoonInfoReminder": 0.028503,
       "NarrationChat": 5.1e-05,
-      "NoText": 0.001235,
-      "Normal": 0.745073,
+      "NoText": 0.001215,
+      "Normal": 0.743418,
       "PenumbraInfo": 5.1e-05,
-      "PenumbraMiniStory": 0.000412,
-      "PenumbraStory": 0.004889,
+      "PenumbraMiniStory": 0.000405,
+      "PenumbraStory": 0.00481,
       "PenumbraTarget": 5.1e-05,
-      "RankedMatchFeverReminder": 0.000103,
+      "RankedMatchFeverReminder": 0.000101,
       "RankedMatchLevelChallengeBanner": 5.1e-05,
       "RedBanner": 5.1e-05,
-      "RobotAbyssalNarrate": 0.000257,
-      "RobotAbyssalNarrateBroken": 0.000257,
+      "RobotAbyssalNarrate": 0.000253,
+      "RobotAbyssalNarrateBroken": 0.000253,
       "RobotAbyssalWarning": 5.1e-05,
-      "RoleCombatBanner": 0.002007,
+      "RoleCombatBanner": 0.001974,
       "SneakLEReminder": 5.1e-05,
-      "SpecialFocusAttackReminder": 0.000257,
-      "SpecialReminderOnBottom": 0.002367,
-      "SpecialReminderOnTop": 0.008491,
-      "SpecialReminderV2OnBottom": 0.00036,
-      "SpecialReminderV2OnTop": 0.000772,
-      "TpsGlassesChat": 0.009571,
-      "TradeShowBonus": 0.000875,
-      "VarkaReminder": 0.000515,
-      "VarkaReminderBottom": 0.00072,
+      "SpecialFocusAttackReminder": 0.000253,
+      "SpecialReminderOnBottom": 0.002329,
+      "SpecialReminderOnTop": 0.008354,
+      "SpecialReminderV2OnBottom": 0.000354,
+      "SpecialReminderV2OnTop": 0.000759,
+      "TpsGlassesChat": 0.009417,
+      "TradeShowBonus": 0.000861,
+      "VarkaReminder": 0.000506,
+      "VarkaReminderBottom": 0.000709,
       "VarkaReminderLocked": 5.1e-05,
-      "VaultDungeonRadio": 0.000463,
-      "WeaponQuestSnezhnayaTop": 0.00036,
-      "WhiteMessage": 0.013173,
-      "WitchNicoleReminder": 0.000875,
-      "WxycReminder": 0.001544
+      "VaultDungeonRadio": 0.000456,
+      "WeaponQuestSnezhnayaTop": 0.000354,
+      "WhiteMessage": 0.013163,
+      "WitchNicoleReminder": 0.000861,
+      "WxycReminder": 0.001519
      },
      "lines[].voice": {
-      "unvoiced": 0.752226,
-      "voiced": 0.247774
+      "unvoiced": 0.74352,
+      "voiced": 0.25648
      }
     },
     "items": {
-     "lines": 19433
+     "lines": 19752
     },
     "null_rate": {
-     "lines[].speaker": 0.235373,
-     "lines[].text": 0.12664,
+     "lines[].speaker": 0.233495,
+     "lines[].text": 0.124595,
      "upstream.version": 0.0
     },
-    "rows": 13331
+    "rows": 13596
    },
    "JP": {
     "enum_share": {
@@ -522,78 +528,81 @@
       "True": 1.0
      },
      "lines[].style": {
-      "AbyssVsLunarisOnBottom": 0.000257,
-      "AbyssVsLunarisOnTop": 0.001389,
-      "AbyssWarReminder": 0.002521,
-      "AbyssWhisper": 0.000463,
-      "Banner": 0.0917,
-      "BottomLine": 0.001853,
-      "ClueDecryptionChat": 0.001338,
+      "AbyssVsLunarisOnBottom": 0.000253,
+      "AbyssVsLunarisOnTop": 0.001367,
+      "AbyssWarReminder": 0.002481,
+      "AbyssWhisper": 0.000456,
+      "Banner": 0.091788,
+      "BeastTideShootReminder": 0.000456,
+      "BottomLine": 0.001823,
+      "ClueDecryptionChat": 0.001316,
       "ClueDecryptionLocationConfirm": 5.1e-05,
       "ClueDecryptionLocationDiscuss": 5.1e-05,
       "ClueDecryptionLocationWrong": 5.1e-05,
-      "CombatChat": 0.043689,
-      "CombatChatWithName": 0.005455,
-      "CommonSpecialReminderNormal": 0.000154,
+      "CombatChat": 0.045362,
+      "CombatChatWithName": 0.005367,
+      "CombatChatWithNameV2": 0.000608,
+      "CommonSpecialReminderNormal": 0.000152,
       "CommonSpecialReminderWarning": 5.1e-05,
-      "CryoDragonReminder": 0.000978,
-      "DialogueWithPortrait": 0.015849,
-      "DrillBattleReminder": 0.001544,
-      "EscoffierCookingChat": 0.000463,
-      "EventPromptDown": 0.003808,
-      "HerculesBattle": 0.000463,
-      "InLevelTowerOfHanoiReminder": 0.000309,
-      "InfoTextDialog": 0.001081,
-      "InstituteHomeInfo": 0.000875,
-      "InstituteHomeWarning": 0.000566,
-      "InteractionPromptUI": 0.001132,
-      "MarionetteTeaTimeReminder": 0.000103,
-      "MoonInfoReminder": 0.028817,
+      "CryoDragonReminder": 0.000962,
+      "DialogueWithPortrait": 0.015593,
+      "DrillBattleReminder": 0.001519,
+      "EscoffierCookingChat": 0.000456,
+      "EventPromptDown": 0.003746,
+      "HerculesBattle": 0.000456,
+      "InLevelTowerOfHanoiReminder": 0.000304,
+      "InfoTextDialog": 0.001063,
+      "InstituteHomeInfo": 0.000861,
+      "InstituteHomeWarning": 0.000557,
+      "InteractionPromptUI": 0.001114,
+      "MarionetteTeaTimeReminder": 0.000101,
+      "MetatronReminder": 0.000405,
+      "MoonInfoReminder": 0.028503,
       "NarrationChat": 5.1e-05,
-      "NoText": 0.001235,
-      "Normal": 0.745073,
+      "NoText": 0.001215,
+      "Normal": 0.743418,
       "PenumbraInfo": 5.1e-05,
-      "PenumbraMiniStory": 0.000412,
-      "PenumbraStory": 0.004889,
+      "PenumbraMiniStory": 0.000405,
+      "PenumbraStory": 0.00481,
       "PenumbraTarget": 5.1e-05,
-      "RankedMatchFeverReminder": 0.000103,
+      "RankedMatchFeverReminder": 0.000101,
       "RankedMatchLevelChallengeBanner": 5.1e-05,
       "RedBanner": 5.1e-05,
-      "RobotAbyssalNarrate": 0.000257,
-      "RobotAbyssalNarrateBroken": 0.000257,
+      "RobotAbyssalNarrate": 0.000253,
+      "RobotAbyssalNarrateBroken": 0.000253,
       "RobotAbyssalWarning": 5.1e-05,
-      "RoleCombatBanner": 0.002007,
+      "RoleCombatBanner": 0.001974,
       "SneakLEReminder": 5.1e-05,
-      "SpecialFocusAttackReminder": 0.000257,
-      "SpecialReminderOnBottom": 0.002367,
-      "SpecialReminderOnTop": 0.008491,
-      "SpecialReminderV2OnBottom": 0.00036,
-      "SpecialReminderV2OnTop": 0.000772,
-      "TpsGlassesChat": 0.009571,
-      "TradeShowBonus": 0.000875,
-      "VarkaReminder": 0.000515,
-      "VarkaReminderBottom": 0.00072,
+      "SpecialFocusAttackReminder": 0.000253,
+      "SpecialReminderOnBottom": 0.002329,
+      "SpecialReminderOnTop": 0.008354,
+      "SpecialReminderV2OnBottom": 0.000354,
+      "SpecialReminderV2OnTop": 0.000759,
+      "TpsGlassesChat": 0.009417,
+      "TradeShowBonus": 0.000861,
+      "VarkaReminder": 0.000506,
+      "VarkaReminderBottom": 0.000709,
       "VarkaReminderLocked": 5.1e-05,
-      "VaultDungeonRadio": 0.000463,
-      "WeaponQuestSnezhnayaTop": 0.00036,
-      "WhiteMessage": 0.013173,
-      "WitchNicoleReminder": 0.000875,
-      "WxycReminder": 0.001544
+      "VaultDungeonRadio": 0.000456,
+      "WeaponQuestSnezhnayaTop": 0.000354,
+      "WhiteMessage": 0.013163,
+      "WitchNicoleReminder": 0.000861,
+      "WxycReminder": 0.001519
      },
      "lines[].voice": {
-      "unvoiced": 0.752226,
-      "voiced": 0.247774
+      "unvoiced": 0.74352,
+      "voiced": 0.25648
      }
     },
     "items": {
-     "lines": 19433
+     "lines": 19752
     },
     "null_rate": {
-     "lines[].speaker": 0.235373,
-     "lines[].text": 0.12628,
+     "lines[].speaker": 0.233495,
+     "lines[].text": 0.124241,
      "upstream.version": 0.0
     },
-    "rows": 13331
+    "rows": 13596
    }
   },
   "terms": {
@@ -603,28 +612,28 @@
     "null_rate": {
      "text": 0.0
     },
-    "rows": 255677
+    "rows": 263963
    },
    "EN": {
     "enum_share": {},
     "items": {},
     "null_rate": {
-     "text": 0.00442
+     "text": 0.004357
     },
-    "rows": 255677
+    "rows": 263963
    },
    "JP": {
     "enum_share": {},
     "items": {},
     "null_rate": {
-     "text": 0.004459
+     "text": 0.004395
     },
-    "rows": 255677
+    "rows": 263963
    }
   }
  },
  "upstream": {
-  "commit": "d54f6f0d423ded9d055bb740a3e5f3aa8f2667f1",
-  "version": "7.2.0"
+  "commit": "663f2f3ea151be236d223b7fc3860df101edfac4",
+  "version": "7.3.0"
  }
 }

@@ -41,9 +41,9 @@
 
 | 游戏 | 命令代号 | 上游数据源 | 现状 |
 | --- | --- | --- | --- |
-| [原神](docs/genshin/README.md) | `genshin` | [Dimbreath/animegamedata2](https://gitlab.com/Dimbreath/animegamedata2) | **已跑通**。当前 7.2.0，4543 个任务 / 36.0 万个对话节点 + 1.33 万条语音字幕链 + 6771 条阅读面板长文本，多语言逐行对齐（默认中英日） |
+| [原神](docs/genshin/README.md) | `genshin` | [Dimbreath/animegamedata2](https://gitlab.com/Dimbreath/animegamedata2) | **已跑通**。当前 7.3.0，4572 个任务 / 36.6 万个对话节点 + 1.36 万条语音字幕链 + 6872 条阅读面板长文本，多语言逐行对齐（默认中英日） |
 | [崩坏：星穹铁道](docs/starrail/README.md) | `starrail` | [Dimbreath/turnbasedgamedata](https://gitlab.com/Dimbreath/turnbasedgamedata) | **已跑通**。当前 4.7.0，2208 个任务 / 9.9 万个对话事件（含分支）+ 14 195 个任务外对话脚本 + 789 组短信 + 全量台词表 24.9 万句 + 946 条过场字幕 + 1144 卷书籍正文，多语言逐行对齐（默认中英日） |
-| [绝区零](docs/zzz/README.md) | `zzz` | [dimbreath/ZenlessData](https://git.mero.moe/dimbreath/ZenlessData)（Gitea） | **已跑通**。当前 3.3.0，3.4 万个场景 / 24.8 万条台词 / 1.5 万个任务 / 975 组短信分支 + 14.2 万条散条目，多语言逐行对齐（默认中英日） |
+| [绝区零](docs/zzz/README.md) | `zzz` | [dimbreath/ZenlessData](https://git.mero.moe/dimbreath/ZenlessData)（Gitea） | **已跑通**。当前 3.4.0，3.6 万个场景 / 26.1 万条台词 / 1.5 万个任务 / 997 组短信分支 + 15.0 万条散条目，多语言逐行对齐（默认中英日） |
 
 每款游戏的产出表清单、字段取舍与横向对比见[支持的游戏与语料总览](docs/manual/guide/games.md)。
 

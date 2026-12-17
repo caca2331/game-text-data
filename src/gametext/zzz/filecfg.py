@@ -149,7 +149,7 @@ def by_prefix(fields, min_purity: float = 0.5, min_modal_hits: int = 20):
 
 def ref_fields(rows, universe, min_rate: float = 0.3, min_hits: int = 20,
                exclude=(), min_len: int = 5, min_abs_hits: int = None,
-               rate_floor: float = 0.05):
+               rate_floor: float = 0.05, max_mode_share: float = None, vetoed: list = None):
     """取值命中给定 id 全集的字段 -> {字段: (命中数, 命中率)}。
 
     命中率是对"该字段所有非平凡取值"算的，不是对行数——列表字段一行可能有多个引用。
@@ -160,12 +160,19 @@ def ref_fields(rows, universe, min_rate: float = 0.3, min_hits: int = 20,
     的那个字段，3.2.0 命中率 0.32、2.7.0 只有 0.20（命中数 261，一点没少，是分母里的
     悬空引用变多了）。门槛 0.3 于是让整张桥表在旧版本上**静默消失**。所以再给一条
     并联的判据：`min_abs_hits` —— 命中数足够大时，允许命中率低到 `rate_floor`。
+
+    **命中率高也可能只是一个常量撞上了全集。** 3.4.0 的 `TrialBattleQuest` 有个字段 86 行
+    填的是同一个值，恰好是一个剧情场景的 id，命中率 100%，却把 86 个角色试玩任务全挂到了
+    那一个场景上。给了 `max_mode_share` 时，最常见的那个命中值占命中数的比例超过它，
+    这个字段就是常量、不是逐行引用，不收；给了 `vetoed` 列表就把它记进去（进报告，
+    否掉的若是真引用也看得见，不会静默少一张表）。
     """
     out = {}
     for field in order(rows):
         if field in exclude:
             continue
         hits = total = 0
+        hit_values = Counter()
         for r in rows:
             for x in scalars(r.get(field)):
                 if not isinstance(x, (int, str)) or not x:
@@ -176,8 +183,16 @@ def ref_fields(rows, universe, min_rate: float = 0.3, min_hits: int = 20,
                 total += 1
                 if s in universe:
                     hits += 1
+                    hit_values[s] += 1
         if not total or hits < min_hits:
             continue
+        if max_mode_share is not None:
+            mode, mode_hits = hit_values.most_common(1)[0]
+            if mode_hits > max_mode_share * hits:
+                if vetoed is not None:
+                    vetoed.append({"field": field, "hits": hits, "mode": mode,
+                                   "mode_share": round(mode_hits / hits, 4)})
+                continue
         rate = hits / total
         ok = rate >= min_rate
         if not ok and min_abs_hits is not None:

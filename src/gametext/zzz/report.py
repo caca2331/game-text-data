@@ -155,6 +155,12 @@ def summarize(report):
                                    s["edges"]) for s in edges["sources"][:4])
         lines.append("       场景↔任务边 %d 条，来自 %d 张桥表：%s"
                      % (edges.get("edges", 0), len(edges["sources"]), top))
+    if edges.get("vetoed_constant_fields"):
+        lines.append("       否掉的常量字段（单值占命中太多，不当引用）：%s"
+                     % "、".join("%s.%s(%s 侧，%d 次命中，单值占 %.0f%%)" % (
+                         v["table"].replace("TemplateTb.json", ""), v["field"], v["side"], v["hits"],
+                         100 * v["mode_share"])
+                         for v in edges["vetoed_constant_fields"]))
     msg = cfg.get("messages") or {}
     if msg.get("groups"):
         lines.append("       短信 %d 组 / %d 个分支节点 / %d 条选项，关联到任务的组 %d；"

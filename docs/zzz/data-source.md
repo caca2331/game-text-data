@@ -164,6 +164,13 @@ Data/ScriptConfig/Perform/Data/Chat/Chapter00/Main_Chat_Chapter00_3000001.asset
 重叠。所以扫"场景↔任务"桥表时，一张表自己的主键不算对 Perform 的引用。任务侧不设这条
 限制——`ArchiveFileQuest` 正是以任务 id 为主键的合法桥表。
 
+3.4.0 新增的 `TrialBattleQuestTemplateTb`（角色试玩"台前试镜"）有个字段 86 行都填同一个值
+`100100022`，恰好是支线剧情场景「意外的真相」的 id：命中率 100%，于是 86 个试玩任务全挂到了
+那一个场景上。真桥表的引用是逐行不同的（3.4.0 `ArchiveFileQuest` 每个场景只出现一两次，
+`ActivityBattleQuest` 命中最多的场景约占四分之一），所以桥表两侧的字段都加了一条：最常见的
+命中值占命中数 90% 以上就是常量，不当引用，被否掉的字段记进报告（门槛放得高，是给"一个枢纽
+场景挂多数任务"这种可能的真桥表留余地；万一误伤，报告里看得见）。
+
 ## 上游边界：对话分支不在仓库里
 
 `PerformTemplateTb` 只给资源路径，**`Data/ScriptConfig/` 这个目录在上游仓库里根本不存在**。
